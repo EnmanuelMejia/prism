@@ -1,0 +1,13 @@
+[package]
+name = "il-mail-core"
+version.workspace = true
+edition.workspace = true
+description = "Mail model: folders/labels, messages, threading, MIME subset, search, send queue. Spec §2.1 M-1..M-25."
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }

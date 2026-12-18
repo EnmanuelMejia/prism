@@ -1,0 +1,13 @@
+[package]
+name = "il-dns-filter"
+version.workspace = true
+edition.workspace = true
+description = "NetShield-class DNS filter on hickory-dns. Spec G-V2, V-7."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

@@ -1,0 +1,33 @@
+[package]
+name = "il-pass-service"
+version.workspace = true
+edition.workspace = true
+description = "Interstitium Pass service: zero-knowledge vault server. Spec §2.5, register G-P1."
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "il-pass-service"
+path = "src/main.rs"
+
+[[bin]]
+name = "il-pass-cli"
+path = "src/bin/il-pass-cli.rs"
+
+[dependencies]
+base64 = "0.22"
+il-crypto.workspace = true
+il-pass-core.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+# The P-11 integration tests run the real alias service in-process
+# (delegation is over its HTTP API at runtime; this dependency is
+# test-only, mirroring il-auth-service's dev-dependency on this crate).
+il-alias-service = { path = "../il-alias-service" }
+# The P-8 integration tests run the real drive service in-process
+# (delegation is over its HTTP API at runtime; test-only).
+il-drive-service = { path = "../il-drive-service" }

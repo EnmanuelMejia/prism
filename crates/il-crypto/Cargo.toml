@@ -1,0 +1,17 @@
+[package]
+name = "il-crypto"
+version.workspace = true
+edition.workspace = true
+description = "Shared crypto and key-hierarchy core. Spec §1/§2.0, W-16."
+license.workspace = true
+publish = false
+
+[dependencies]
+aes-gcm = "0.10"
+argon2 = "0.5"
+hkdf = "0.12"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+zeroize = "1"

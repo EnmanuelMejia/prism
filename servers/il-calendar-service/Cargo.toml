@@ -1,0 +1,14 @@
+[package]
+name = "il-calendar-service"
+version.workspace = true
+edition.workspace = true
+description = "Calendar service: calendars, sharing, events, RRULE recurrence expansion, reminders and RSVP tracking over il-calendar-core. Spec §2.3 (rows C-1..C-11; see lib docs for the strict slice accounting)."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-calendar-core = { path = "../../crates/il-calendar-core" }
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

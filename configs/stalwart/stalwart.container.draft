@@ -1,0 +1,26 @@
+# DRAFT — NOT DEPLOYED. Podman Quadlet unit skeleton (Wave 2 deploys on RHEL).
+# Component: Stalwart — Interstitium Mail / Calendar / Contacts. Spec §2.1/§2.3/§2.4.
+# Containerized from day one (goal frame). Pin Image digest at Wave 2 review.
+
+[Unit]
+Description=Interstitium Mail (Stalwart) — DRAFT
+After=network-online.target
+
+[Container]
+Image=<REGISTRY>/stalwart@sha256:<PINNED_DIGEST>
+ContainerName=il-stalwart
+Volume=<STACK_ROOT>/stalwart:/data:Z
+Volume=<STACK_ROOT>/configs/stalwart:/etc/stalwart:ro,Z
+# Tailscale-first: publish on the tailnet interface only (configs/README.md).
+# Public SMTP (25) is decision D2 — NOT published in this draft.
+PublishPort=<TAILNET_IP>:993:993
+PublishPort=<TAILNET_IP>:465:465
+PublishPort=<TAILNET_IP>:8443:8443
+PublishPort=<TAILNET_IP>:4190:4190
+PublishPort=<TAILNET_IP>:995:995
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

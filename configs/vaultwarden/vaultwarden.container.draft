@@ -1,0 +1,22 @@
+# DRAFT — NOT DEPLOYED. Podman Quadlet unit skeleton (Wave 2 deploys on RHEL).
+# Component: Vaultwarden — Interstitium Pass server. Spec §2.5.
+# Containerized from day one (goal frame). Pin Image digest at Wave 2 review.
+
+[Unit]
+Description=Interstitium Pass (Vaultwarden) — DRAFT
+After=network-online.target
+
+[Container]
+Image=<REGISTRY>/vaultwarden@sha256:<PINNED_DIGEST>
+ContainerName=il-vaultwarden
+EnvironmentFile=<STACK_ROOT>/configs/vaultwarden/env
+Volume=<STACK_ROOT>/vaultwarden:/data:Z
+# Tailnet-only publish; public reach (for client sync off-LAN) goes through
+# the proxy layer by owner ruling, never a direct 0.0.0.0 bind (configs/README.md).
+PublishPort=<TAILNET_IP>:8222:80
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

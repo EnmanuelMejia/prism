@@ -1,0 +1,14 @@
+[package]
+name = "il-messaging-service"
+version.workspace = true
+edition.workspace = true
+description = "Messaging and business SMS/MMS with shared team inbox. Spec G-CM2, CM-11..CM-15."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-carrier-core.workspace = true
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

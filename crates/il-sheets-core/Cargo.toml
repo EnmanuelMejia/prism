@@ -1,0 +1,12 @@
+[package]
+name = "il-sheets-core"
+version.workspace = true
+edition.workspace = true
+description = "Sheets core: grid model, formula engine, recalculation, CSV and xlsx emit + xlsx import. Spec G-X2, X-6 (Sheets half of X-7: CSV + xlsx emit, L-133; xlsx import, L-153 — STORED + DEFLATE packages since L-155, other compression methods refused typed). Number-format rendering of the stored format vocabulary is in this crate (L-121); charts, collaboration and merged cells are NOT in the model."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-zip.workspace = true
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

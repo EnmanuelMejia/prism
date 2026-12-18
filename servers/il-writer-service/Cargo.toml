@@ -1,0 +1,13 @@
+[package]
+name = "il-writer-service"
+version.workspace = true
+edition.workspace = true
+description = "Writer/Scribe service: transcription job lifecycle (L-27) plus the Scribe writing-assistant surface (L-30), both over NotWired engine seams. Spec 2.10, SC-1..SC-4 (see lib docs for per-row accounting)."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

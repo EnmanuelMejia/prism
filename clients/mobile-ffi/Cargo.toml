@@ -1,0 +1,34 @@
+[package]
+name = "il-mobile-ffi"
+version.workspace = true
+edition.workspace = true
+description = "Hand-rolled C ABI bindings over the domain cores for native shells. Charter §3.2; UniFFI scaffolding is a named remaining step (see crate docs)."
+license.workspace = true
+publish = false
+
+[lib]
+# rlib for in-workspace Rust consumers/tests; cdylib + staticlib are the
+# artifacts the Android (Kotlin/JNI) and iOS (Swift) shells link against.
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+il-calendar-core.workspace = true
+il-sheets-core.workspace = true
+il-contacts-core.workspace = true
+il-mail-core.workspace = true
+il-drive-core.workspace = true
+il-photos-core.workspace = true
+il-vpn-core.workspace = true
+il-meet-core.workspace = true
+il-assistant-core.workspace = true
+il-authenticator-core.workspace = true
+il-wallet-core.workspace = true
+il-docs-core.workspace = true
+il-drive-e2ee.workspace = true
+# Added in Wave W6 (FFI layer): il-crypto is needed only for the
+# KdfParams type il-authenticator-core's enroll/unlock signatures carry;
+# base64 + serde_json are the FFI wire encodings. All three already exist
+# in the workspace Cargo.lock set (no new external packages).
+il-crypto.workspace = true
+base64 = "0.22"
+serde_json = "1"

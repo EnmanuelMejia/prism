@@ -1,0 +1,12 @@
+[package]
+name = "il-docs-core"
+version.workspace = true
+edition.workspace = true
+description = "Docs/Sheets shared storage, sharing and CRDT model. Spec G-X1/G-X2."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-zip.workspace = true
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

@@ -1,0 +1,61 @@
+################################################################################
+# DRAFT — NOT DEPLOYED. Wave 1 configs-as-code skeleton (charter §5, Wave 2 deploys).
+# Component: Garage (Rust, AGPL-3.0, Deuxfleurs) — S3-compatible object storage.
+# Role: the blob layer under the Interstitium Drive service (G-D1) and an
+# optional blob store for Stalwart (spec §1). Garage alone is NOT the Drive
+# product — sharing links, photos, trash UX, and E2EE live in G-D1/G-D4/G-D5.
+#
+# Spec rows this config serves:
+#   D-1  file/folder storage, any file size (multipart) — storage layer
+#   D-7  file versioning: Garage native object versioning + delete markers;
+#        consumer retention default >= reference (200 versions / 10 years)
+#   E-13 Drive Professional variant: 365-day version-history lifecycle profile
+#        for the Enterprise edition — a lifecycle-policy difference, applied
+#        per bucket at Wave 7, not a second deployment
+#   D-14 storage usage accounting source (bucket stats feed the Drive service)
+#   Q-16 version history does not count against quota — accounting rule for
+#        G-D1, noted here so the storage layer is never blamed for it
+#
+# Format follows Garage's published garage.toml structure at skeleton depth;
+# key generation (rpc_secret, admin tokens, bucket keys) happens at deploy
+# time on the host — placeholders only here.
+################################################################################
+
+metadata_dir = "<STACK_ROOT>/garage/meta"     # on fast storage if available
+data_dir     = "<ARRAY>/garage/data"         # the RAID array foundation (goal frame)
+db_engine    = "lmdb"                        # Garage default embedded metadata DB
+
+replication_factor = 1                       # single host today; Garage can grow
+                                             # to multi-node replication later
+                                             # without changing consumers (S3 API).
+
+block_size = "1M"
+compression_level = 1                        # zstd; media corpus is mostly
+                                             # incompressible — keep CPU cheap.
+
+[s3_api]
+# Tailnet-only bind (configs/README.md). Consumers (Drive service, sync
+# clients on his devices) reach S3 over Tailscale or via the proxy.
+api_bind_addr = "<TAILNET_IP>:3900"
+s3_region = "garage"                         # clients must use this region string
+root_domain = ".s3.<STACK_DOMAIN>"
+
+[k2v_api]
+api_bind_addr = "<TAILNET_IP>:3904"          # only if a consumer needs K2V;
+                                             # disable at Wave 2 review if unused.
+
+[admin]
+api_bind_addr = "<TAILNET_IP>:3903"          # admin/metrics — tailnet only, always
+admin_token = "<INJECT_AT_DEPLOY>"
+metrics_token = "<INJECT_AT_DEPLOY>"
+
+# Buckets (created at deploy via the admin API/CLI, listed here as the plan):
+#   il-drive        — Drive service objects (files, versions, previews)  [D-1/D-7]
+#   il-drive-e2ee   — E2EE ciphertext objects once G-D5 ships (Wave 5)
+#   il-mail-blobs   — optional Stalwart blob store (spec §1)
+#   il-docs         — Docs/Sheets CRDT snapshots (G-X1/G-X2)
+#   il-meet-rec     — host-only meeting recordings (T-5)
+#   il-auth-sync    — Authenticator encrypted sync blobs, own key domain (AU-2)
+#   il-backups-meta — rustic repository metadata anchor (spec §7)
+# Per-user buckets vs per-user prefixes: decided in G-D1's design (Wave 2) —
+# Garage access keys are issued per consumer service, never per end user.

@@ -1,0 +1,6 @@
+# Wave 1 scaffold pin (foundation M2-3). Compile verification is queued for
+# the P920: first action there is `cargo metadata` + `cargo check --workspace`.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

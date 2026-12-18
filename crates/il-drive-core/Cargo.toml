@@ -1,0 +1,13 @@
+[package]
+name = "il-drive-core"
+version.workspace = true
+edition.workspace = true
+description = "Drive metadata, ACL, sharing and versioning model over Garage. Spec G-D1."
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }

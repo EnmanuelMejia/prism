@@ -1,0 +1,17 @@
+[package]
+name = "il-identity"
+version.workspace = true
+edition.workspace = true
+description = "One-account identity record, quotas, sessions and devices. Spec §2.0, E-5."
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+il-crypto.workspace = true
+il-pass-core.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1"

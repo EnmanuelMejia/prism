@@ -1,0 +1,11 @@
+[package]
+name = "il-iso20022"
+version.workspace = true
+edition.workspace = true
+description = "Wallet canonical ISO 20022 message model. Spec W-10."
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

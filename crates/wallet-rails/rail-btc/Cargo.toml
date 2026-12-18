@@ -1,0 +1,14 @@
+[package]
+name = "rail-btc"
+version.workspace = true
+edition.workspace = true
+description = "Wallet rail adapter: Bitcoin (BDK). Parity floor W-1..W-6."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-iso20022.workspace = true
+# sha2 0.10.9 is already in the workspace Cargo.lock (via other crates) and
+# in the offline registry cache, so this adds no new download. It provides
+# the SHA-256 used for the Base58Check double-SHA256 checksum.
+sha2 = "0.10"

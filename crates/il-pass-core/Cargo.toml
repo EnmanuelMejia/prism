@@ -1,0 +1,19 @@
+[package]
+name = "il-pass-core"
+version.workspace = true
+edition.workspace = true
+description = "Interstitium Pass core: zero-knowledge vault data model and client-side crypto protocol. Spec §2.5 (P-1..P-16), register G-P1."
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+hmac = "0.12"
+il-crypto.workspace = true
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1"

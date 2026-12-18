@@ -1,0 +1,14 @@
+[package]
+name = "il-assistant-service"
+version.workspace = true
+edition.workspace = true
+description = "Assistant service: conversation CRUD, completion over the il-assistant-core provider seam (NotWired in production), and the core policy surface. Spec G-A1, §2.10 (rows A-1..A-7)."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-assistant-core.workspace = true
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

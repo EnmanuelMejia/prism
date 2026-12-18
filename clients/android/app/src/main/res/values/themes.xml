@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Prism brand theme: DARK BY DEFAULT, STRUCTURALLY. The parent is the
+         fixed dark platform Material theme — NOT DeviceDefault (which follows
+         the system day/night appearance) and there is deliberately no light
+         variant and no values-night split: this single theme is dark in both
+         system appearances. No system action bar (the activity draws its own
+         brand header); brand-dark window + system bars so the chrome can
+         never render light over the gold-on-dark brand palette. -->
+    <style name="Theme.Prism" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A0F1D</item>
+        <item name="android:colorBackground">#0A0F1D</item>
+        <item name="android:statusBarColor">#0A0F1D</item>
+        <item name="android:navigationBarColor">#0A0F1D</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">#C9A227</item>
+        <item name="android:textColorPrimary">#E6E9F2</item>
+        <item name="android:textColorSecondary">#9AA3B8</item>
+    </style>
+</resources>

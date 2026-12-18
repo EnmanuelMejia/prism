@@ -1,0 +1,16 @@
+[package]
+name = "il-drive-service"
+version.workspace = true
+edition.workspace = true
+description = "Drive service over Garage, plus the M2 ingest tool. Spec G-D1, §2.2."
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+il-drive-core.workspace = true
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }

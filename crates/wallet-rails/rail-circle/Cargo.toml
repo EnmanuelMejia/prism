@@ -1,0 +1,16 @@
+[package]
+name = "rail-circle"
+version.workspace = true
+edition.workspace = true
+description = "Wallet rail adapter: Circle USDC + CCTP, public API. Spec W-11."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-iso20022.workspace = true
+# Workspace-internal: the EVM address codec. il-wallet-core's shared
+# `Rail::Evm | Rail::Circle` arm delegates to rail-evm's `classify`, so
+# delegating here to the same codec keeps rail-circle and the core in
+# agreement by construction (rail-circle cannot depend on il-wallet-core:
+# the core depends on the rails, not the reverse).
+rail-evm.workspace = true

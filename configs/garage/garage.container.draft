@@ -1,0 +1,24 @@
+# DRAFT — NOT DEPLOYED. Podman Quadlet unit skeleton (Wave 2 deploys on RHEL).
+# Component: Garage — Drive object storage layer. Spec §2.2 (storage under G-D1).
+# Containerized from day one (goal frame). Pin Image digest at Wave 2 review.
+
+[Unit]
+Description=Interstitium Drive storage (Garage) — DRAFT
+After=network-online.target
+
+[Container]
+Image=<REGISTRY>/garage@sha256:<PINNED_DIGEST>
+ContainerName=il-garage
+Volume=<STACK_ROOT>/garage/meta:/var/lib/garage/meta:Z
+Volume=<ARRAY>/garage/data:/var/lib/garage/data:Z
+Volume=<STACK_ROOT>/configs/garage/garage.toml:/etc/garage.toml:ro,Z
+# Tailnet-only: S3 (3900), admin (3903), K2V (3904) — never public binds.
+PublishPort=<TAILNET_IP>:3900:3900
+PublishPort=<TAILNET_IP>:3903:3903
+PublishPort=<TAILNET_IP>:3904:3904
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

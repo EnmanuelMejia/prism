@@ -1,0 +1,22 @@
+################################################################################
+# DRAFT — NOT DEPLOYED. Wave 1 configs-as-code skeleton (fix fleet 2026-10-22).
+# Component: rustic (Rust, restic-compatible) — nightly backup job (spec §7).
+# The job itself (timer/Quadlet) is authored at Wave 2 from this draft; this
+# file is the repository + retention skeleton. Tailnet-scoped backup target.
+################################################################################
+
+[repository]
+repository = "<STACK_ROOT>/backups/rustic"
+# Repository password is injected at deploy time from the vault — never a value here.
+# password-file = "<STACK_ROOT>/secrets/rustic/password"
+
+[backup]
+# Sources: all service data under <STACK_ROOT> + this configs directory.
+sources = ["<STACK_ROOT>"]
+exclude = ["<STACK_ROOT>/backups"]
+
+[forget]
+keep-daily = 14
+keep-weekly = 8
+keep-monthly = 12
+prune = true

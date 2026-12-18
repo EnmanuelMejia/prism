@@ -1,0 +1,20 @@
+[package]
+name = "il-meet-service"
+version.workspace = true
+edition.workspace = true
+description = "Meet service: scheduling, rooms, join capability tokens, participant lifecycle, recording records, an SFU-style relay of opaque media frames over HTTP, and ciphertext-only E2EE chat relay for password-protected meetings. Spec G-T1, T-1..T-7. This is a relay model, NOT WebRTC transport, and the chat relay is NOT RFC 9420 MLS."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-meet-core.workspace = true
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+# The T-6 integration tests run the real calendar service in-process
+# (sync is over its HTTP API at runtime; this dependency is
+# test-only, mirroring il-pass-service's dev-dependency on
+# il-alias-service for the P-11 delegation tests).
+il-calendar-service = { path = "../il-calendar-service" }

@@ -1,0 +1,62 @@
+[package]
+name = "il-wallet-core"
+version.workspace = true
+edition.workspace = true
+description = "Multi-chain wallet core and threshold-signing interfaces. Spec G-W1, W-1..W-16."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-iso20022.workspace = true
+il-crypto.workspace = true
+# rail-btc provides the full BTC address codec (classify) used by
+# validate_address_for_rail. No cycle: rail-btc depends only on
+# il-iso20022 + sha2, neither of which depends on this crate.
+rail-btc.workspace = true
+# rail-evm provides the full EVM address codec (classify, EIP-55) used by
+# validate_address_for_rail. No cycle: rail-evm depends only on
+# il-iso20022, which does not depend on this crate.
+rail-evm.workspace = true
+# rail-xlm provides the full Stellar StrKey codec (classify) used by
+# validate_address_for_rail. No cycle: rail-xlm depends only on
+# il-iso20022, which does not depend on this crate.
+rail-xlm.workspace = true
+# rail-xrp provides the full XRP classic / X-address codec (classify) used by
+# validate_address_for_rail. No cycle: rail-xrp depends only on
+# il-iso20022 + sha2, neither of which depends on this crate.
+rail-xrp.workspace = true
+# rail-algo provides the full Algorand address codec (classify) used by
+# validate_address_for_rail. No cycle: rail-algo depends only on
+# il-iso20022 + sha2, neither of which depends on this crate.
+rail-algo.workspace = true
+# rail-ada provides the full Cardano Shelley address codec (classify) used by
+# validate_address_for_rail. No cycle: rail-ada depends only on
+# il-iso20022, which does not depend on this crate.
+rail-ada.workspace = true
+# rail-xdc provides the full XDC address codec (classify) used by
+# validate_address_for_rail. No cycle: rail-xdc depends only on
+# il-iso20022, which does not depend on this crate.
+rail-xdc.workspace = true
+# rail-hbar provides the full Hedera HBAR account-ID codec (classify) used by
+# validate_address_for_rail. No cycle: rail-hbar depends only on
+# il-iso20022, which does not depend on this crate.
+rail-hbar.workspace = true
+# rail-iota provides the full IOTA address codec (classify) used by
+# validate_address_for_rail. No cycle: rail-iota depends only on
+# il-iso20022, which does not depend on this crate.
+rail-iota.workspace = true
+# rail-xmr provides the full Monero address codec (classify) used by
+# validate_address_for_rail. No cycle: rail-xmr depends only on
+# il-iso20022, which does not depend on this crate.
+rail-xmr.workspace = true
+# rail-fednow provides the full FedNow destination codec
+# (classify_destination_colon_form) used by validate_address_for_rail.
+# No cycle: rail-fednow depends only on il-iso20022, which does not
+# depend on this crate.
+rail-fednow.workspace = true
+# rail-swift provides the full SWIFT destination codec
+# (classify_destination_colon_form / classify_destination_iban_only /
+# classify_bic) used by validate_address_for_rail. No cycle:
+# rail-swift depends only on il-iso20022, which does not depend on
+# this crate.
+rail-swift.workspace = true

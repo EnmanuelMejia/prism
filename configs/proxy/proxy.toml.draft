@@ -1,0 +1,22 @@
+################################################################################
+# DRAFT — NOT DEPLOYED. Wave 1 configs-as-code skeleton (fix fleet 2026-10-22).
+# Component: Sozu-class Rust edge proxy (spec §1) — the only public door,
+# when a door exists at all (decision D2 still open). Individual services
+# never bind publicly; they stay tailnet-scoped behind this layer.
+################################################################################
+
+# Tailnet listener (default in this draft).
+[[listeners]]
+address = "<TAILNET_IP>:8443"
+protocol = "https"
+
+# Public listener is NOT defined in this draft — it is added only on the
+# owner's D2 ruling, on the record, at Wave 2 review.
+
+[routing]
+# One route per product surface, added at review; backends are tailnet addresses.
+# backend = "<TAILNET_IP>:<SERVICE_PORT>"
+
+[tls]
+# Certificates are owner-held under <STACK_ROOT>/secrets/tls — never in git.
+# cert = "<STACK_ROOT>/secrets/tls/<HOSTNAME>.crt"

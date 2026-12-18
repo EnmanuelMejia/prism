@@ -1,0 +1,26 @@
+# DRAFT — NOT DEPLOYED. Podman Quadlet unit skeleton (Wave 2 deploys on RHEL).
+# Component: Boringtun (Rust WireGuard) — Interstitium VPN data plane. Spec §2.6 V-1/V-2.
+# VPN is the networking exception to the tailnet-only default: the tunnel
+# endpoint must be reachable by his devices wherever they are. Whether
+# ListenPort 51820 is exposed publicly or reached over Tailscale only is an
+# owner ruling at Wave 2/6 review (charter §7) — this draft binds the tailnet
+# interface; the public variant is a one-line change made ON THE RECORD.
+
+[Unit]
+Description=Interstitium VPN data plane (Boringtun) — DRAFT
+After=network-online.target
+
+[Container]
+Image=<REGISTRY>/boringtun@sha256:<PINNED_DIGEST>
+ContainerName=il-vpn
+EnvironmentFile=<STACK_ROOT>/configs/vpn/boringtun.env
+Volume=<STACK_ROOT>/configs/vpn:/etc/wireguard:ro,Z
+AddCapability=NET_ADMIN
+AddDevice=/dev/net/tun
+PublishPort=<TAILNET_IP>:51820:51820/udp
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+[package]
+name = "il-vpn-control"
+version.workspace = true
+edition.workspace = true
+description = "VPN control plane: network/peer enrollment, address allocation, client-config distribution. Spec G-V1, §2.6."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-platform.workspace = true
+il-vpn-core.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

@@ -1,0 +1,24 @@
+[package]
+name = "il-auth-service"
+version.workspace = true
+edition.workspace = true
+description = "Single sign-in / OIDC broker, 2FA and policy hooks. Spec §2.0, G-O1 hooks."
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+hmac = "0.12"
+il-crypto.workspace = true
+il-identity.workspace = true
+il-pass-core.workspace = true
+il-platform.workspace = true
+p256 = { version = "0.13", features = ["ecdsa"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+serde_json = "1"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+il-pass-service = { path = "../il-pass-service" }

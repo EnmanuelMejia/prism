@@ -1,0 +1,4 @@
+module PrismFFI {
+    header "PrismFFI.h"
+    export *
+}

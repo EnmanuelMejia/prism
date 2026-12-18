@@ -1,0 +1,13 @@
+[package]
+name = "il-org-service"
+version.workspace = true
+edition.workspace = true
+description = "Org/enterprise plane: SAML, SCIM, policy, audit. Spec G-O1, E-1..E-17."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

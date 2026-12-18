@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Interstitium Labs brand canon: gold #C9A227 on dark #0A0F1D. -->
+    <color name="brand_dark">#0A0F1D</color>
+    <color name="brand_gold">#C9A227</color>
+    <color name="brand_text">#E6E9F2</color>
+    <color name="brand_muted">#9AA3B8</color>
+    <!-- Icon adaptive background (sampled from the logo master; canon dark family). -->
+    <color name="icon_background">#050E1F</color>
+</resources>

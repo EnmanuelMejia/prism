@@ -1,0 +1,13 @@
+[package]
+name = "il-calendar-core"
+version.workspace = true
+edition.workspace = true
+description = "Calendar model: calendars, events, RRULE recurrence, reminders, free/busy, sharing ACLs, CalDAV-shaped sync. Spec §2.3 C-1..C-6."
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }

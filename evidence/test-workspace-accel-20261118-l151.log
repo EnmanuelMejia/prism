@@ -1,0 +1,4367 @@
+# cargo test --workspace — L-151 (C-11 HTML/WASM rendering layer) verification run
+# tree: /home/hatch/workspace/goals/self-hosting-transition/files/clone-foundation
+# started: 2026-11-18T18:03:08Z
+warning: unused workspace dependency `il-mobile-ffi`
+  --> Cargo.toml:42:1
+   |
+42 | il-mobile-ffi = { path = "clients/mobile-ffi" }
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `il-mobile-ffi`
+warning: unused workspace dependency `il-web-client`
+  --> Cargo.toml:49:1
+   |
+49 | il-web-client = { path = "clients/web" }
+   | ^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `il-web-client`
+warning: workspace (manifest) generated 2 warnings
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-contacts-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-contacts-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-docs-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-docs-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-assistant-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ thiserror = "2"
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ thiserror = "2"
+12 + [lints]
+   |
+warning: `il-assistant-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-wallet-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+28 ~ rail-swift.workspace = true
+29 + [lints]
+30 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+28 ~ rail-swift.workspace = true
+29 + [lints]
+   |
+warning: `il-wallet-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-algo/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ sha2 = "0.10"
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ sha2 = "0.10"
+12 + [lints]
+   |
+warning: `rail-algo` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-pass-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+22 ~ il-alias-service = { path = "../il-alias-service" }
+23 + [lints]
+24 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+22 ~ il-alias-service = { path = "../il-alias-service" }
+23 + [lints]
+   |
+warning: `il-pass-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-docs-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ thiserror = "2"
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ thiserror = "2"
+13 + [lints]
+   |
+warning: `il-docs-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-crypto/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+17 ~ zeroize = "1"
+18 + [lints]
+19 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+17 ~ zeroize = "1"
+18 + [lints]
+   |
+warning: `il-crypto` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-org-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-org-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-circle/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ rail-evm.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ rail-evm.workspace = true
+17 + [lints]
+   |
+warning: `rail-circle` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-iso20022/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ thiserror = "2"
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ thiserror = "2"
+12 + [lints]
+   |
+warning: `il-iso20022` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-mail-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-mail-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-sheets-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ thiserror = "2"
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ thiserror = "2"
+13 + [lints]
+   |
+warning: `il-sheets-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-vpn-control/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-vpn-control` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-platform/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ thiserror = "2"
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ thiserror = "2"
+15 + [lints]
+   |
+warning: `il-platform` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-writer-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-writer-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-drive-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-drive-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-fax-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-fax-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-sheets-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-sheets-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-btc/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ sha2 = "0.10"
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ sha2 = "0.10"
+15 + [lints]
+   |
+warning: `rail-btc` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-ai-receptionist-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-ai-receptionist-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> clients/web/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+55 ~ il-pass-service = { path = "../../servers/il-pass-service" }
+56 + [lints]
+57 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+55 ~ il-pass-service = { path = "../../servers/il-pass-service" }
+56 + [lints]
+   |
+warning: `il-web-client` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-iota/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-iota` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-calendar-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-calendar-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-meet-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-meet-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-xmr/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-xmr` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-evm/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-evm` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-dns-filter/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-dns-filter` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-receptionist-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-receptionist-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-assistant-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-assistant-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-fednow/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-fednow` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-xdc/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-xdc` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-sync-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ thiserror = "2"
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ thiserror = "2"
+13 + [lints]
+   |
+warning: `il-sync-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-mail-portal/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-mail-portal` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-drive-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ uuid = { version = "1", features = ["v4"] }
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ uuid = { version = "1", features = ["v4"] }
+17 + [lints]
+   |
+warning: `il-drive-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-drive-e2ee/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ thiserror = "2"
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ thiserror = "2"
+15 + [lints]
+   |
+warning: `il-drive-e2ee` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-wallet-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+62 ~ rail-swift.workspace = true
+63 + [lints]
+64 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+62 ~ rail-swift.workspace = true
+63 + [lints]
+   |
+warning: `il-wallet-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-breach-watch/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-breach-watch` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-hbar/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-hbar` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-authenticator-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+18 ~ zeroize = "1"
+19 + [lints]
+20 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+18 ~ zeroize = "1"
+19 + [lints]
+   |
+warning: `il-authenticator-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-identity/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+17 ~ zeroize = "1"
+18 + [lints]
+19 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+17 ~ zeroize = "1"
+18 + [lints]
+   |
+warning: `il-identity` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-authenticator-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+18 ~ il-crypto.workspace = true
+19 + [lints]
+20 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+18 ~ il-crypto.workspace = true
+19 + [lints]
+   |
+warning: `il-authenticator-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-photos-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-photos-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-vpn-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ thiserror = "2"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ thiserror = "2"
+14 + [lints]
+   |
+warning: `il-vpn-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-pass-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ zeroize = "1"
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ zeroize = "1"
+20 + [lints]
+   |
+warning: `il-pass-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-mail-jobs/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-mail-jobs` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-zip/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+ 9 ~ [dependencies]
+10 + [lints]
+11 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+ 9 ~ [dependencies]
+10 + [lints]
+   |
+warning: `il-zip` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-meet-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+20 ~ il-calendar-service = { path = "../il-calendar-service" }
+21 + [lints]
+22 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+20 ~ il-calendar-service = { path = "../il-calendar-service" }
+21 + [lints]
+   |
+warning: `il-meet-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-carrier-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+ 9 ~ [dependencies]
+10 + [lints]
+11 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+ 9 ~ [dependencies]
+10 + [lints]
+   |
+warning: `il-carrier-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-photos-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-drive-core.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-drive-core.workspace = true
+11 + [lints]
+   |
+warning: `il-photos-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-messaging-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-messaging-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-swift/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-swift` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-calendar-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-calendar-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-ada/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-ada` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/il-contacts-core/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ uuid = { version = "1", features = ["v4"] }
+14 + [lints]
+   |
+warning: `il-contacts-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-alias-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ uuid = { version = "1", features = ["v4"] }
+15 + [lints]
+   |
+warning: `il-alias-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-auth-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+24 ~ il-pass-service = { path = "../il-pass-service" }
+25 + [lints]
+26 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+24 ~ il-pass-service = { path = "../il-pass-service" }
+25 + [lints]
+   |
+warning: `il-auth-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> clients/mobile-ffi/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ il-drive-e2ee.workspace = true
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ il-drive-e2ee.workspace = true
+20 + [lints]
+   |
+warning: `il-mobile-ffi` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-xrp/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+11 ~ sha2 = "0.10"
+12 + [lints]
+13 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+11 ~ sha2 = "0.10"
+12 + [lints]
+   |
+warning: `rail-xrp` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-account-protection/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+14 ~ sha2 = "0.10"
+15 + [lints]
+16 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+14 ~ sha2 = "0.10"
+15 + [lints]
+   |
+warning: `il-account-protection` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> servers/il-telephony-service/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ serde_json = "1"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ serde_json = "1"
+14 + [lints]
+   |
+warning: `il-telephony-service` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/wallet-rails/rail-xlm/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+12 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+10 ~ il-iso20022.workspace = true
+11 + [lints]
+   |
+warning: `rail-xlm` (manifest) generated 1 warning
+warning: function `wkst_week_of` is never used
+    --> crates/il-calendar-core/src/lib.rs:2322:4
+     |
+2322 | fn wkst_week_of(day_number: i64, wkst: Weekday) -> (i64, u32) {
+     |    ^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `iso_week_of` is never used
+    --> crates/il-calendar-core/src/lib.rs:2345:4
+     |
+2345 | fn iso_week_of(day_number: i64) -> (i64, u32) {
+     |    ^^^^^^^^^^^
+
+warning: function `iso_weeks_in_year` is never used
+    --> crates/il-calendar-core/src/lib.rs:2352:4
+     |
+2352 | fn iso_weeks_in_year(y: i64) -> u32 {
+     |    ^^^^^^^^^^^^^^^^^
+
+warning: function `iso_week_days` is never used
+    --> crates/il-calendar-core/src/lib.rs:2358:4
+     |
+2358 | fn iso_week_days(y: i64, value: i32) -> Vec<i64> {
+     |    ^^^^^^^^^^^^^
+
+warning: `il-calendar-core` (lib) generated 4 warnings
+warning: type `Store` is more private than the item `console_users`
+     --> servers/il-telephony-service/src/lib.rs:16920:1
+      |
+16920 | pub fn console_users(s: &Store, tenant_id: &str) -> Vec<Value> {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `console_users` is reachable at visibility `pub`
+      |
+note: but type `Store` is only usable at visibility `pub(crate)`
+     --> servers/il-telephony-service/src/lib.rs:776:1
+      |
+  776 | struct Store {
+      | ^^^^^^^^^^^^
+      = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `Store` is more private than the item `console_devices`
+     --> servers/il-telephony-service/src/lib.rs:16993:1
+      |
+16993 | pub fn console_devices(s: &Store, tenant_id: &str) -> Vec<Value> {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `console_devices` is reachable at visibility `pub`
+      |
+note: but type `Store` is only usable at visibility `pub(crate)`
+     --> servers/il-telephony-service/src/lib.rs:776:1
+      |
+  776 | struct Store {
+      | ^^^^^^^^^^^^
+
+warning: type `Store` is more private than the item `console_call_flows`
+     --> servers/il-telephony-service/src/lib.rs:17053:1
+      |
+17053 | pub fn console_call_flows(s: &Store, tenant_id: &str) -> Value {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `console_call_flows` is reachable at visibility `pub`
+      |
+note: but type `Store` is only usable at visibility `pub(crate)`
+     --> servers/il-telephony-service/src/lib.rs:776:1
+      |
+  776 | struct Store {
+      | ^^^^^^^^^^^^
+
+warning: type `Store` is more private than the item `console_sites`
+     --> servers/il-telephony-service/src/lib.rs:17117:1
+      |
+17117 | pub fn console_sites(s: &Store, tenant_id: &str) -> Vec<Value> {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `console_sites` is reachable at visibility `pub`
+      |
+note: but type `Store` is only usable at visibility `pub(crate)`
+     --> servers/il-telephony-service/src/lib.rs:776:1
+      |
+  776 | struct Store {
+      | ^^^^^^^^^^^^
+
+warning: type `Store` is more private than the item `console_overview`
+     --> servers/il-telephony-service/src/lib.rs:17139:1
+      |
+17139 | pub fn console_overview(s: &Store, tenant_id: &str, at: i64) -> Value {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `console_overview` is reachable at visibility `pub`
+      |
+note: but type `Store` is only usable at visibility `pub(crate)`
+     --> servers/il-telephony-service/src/lib.rs:776:1
+      |
+  776 | struct Store {
+      | ^^^^^^^^^^^^
+
+warning: function `invalid_paging_group_response` is never used
+    --> servers/il-telephony-service/src/lib.rs:8413:4
+     |
+8413 | fn invalid_paging_group_response(problems: &[String]) -> Response {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `invalid_vm_box_response` is never used
+    --> servers/il-telephony-service/src/lib.rs:9653:4
+     |
+9653 | fn invalid_vm_box_response(problems: &[String]) -> Response {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `il-telephony-service` (lib) generated 7 warnings
+warning: type `StoreData` is more private than the item `record_forward_in`
+   --> servers/il-alias-service/src/lib.rs:429:1
+    |
+429 | / pub fn record_forward_in(
+430 | |     data: &mut StoreData,
+431 | |     account: &str,
+432 | |     alias_id: &str,
+433 | |     kind: &str,
+434 | | ) -> Option<Alias> {
+    | |__________________^ function `record_forward_in` is reachable at visibility `pub`
+    |
+note: but type `StoreData` is only usable at visibility `pub(crate)`
+   --> servers/il-alias-service/src/lib.rs:397:1
+    |
+397 | struct StoreData {
+    | ^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: `il-alias-service` (lib) generated 1 warning
+warning: variable does not need to be mutable
+   --> servers/il-docs-service/src/lib.rs:916:9
+    |
+916 |     let mut history = match rebuild_history(stored) {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `il-docs-service` (lib) generated 1 warning (run `cargo fix --lib -p il-docs-service` to apply 1 suggestion)
+warning: unused import: `PlatformError`
+   --> servers/il-ai-receptionist-service/src/lib.rs:156:67
+    |
+156 | use il_platform::{health_json, now_unix, session_hash, JsonStore, PlatformError, Request, Response};
+    |                                                                   ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `il-ai-receptionist-service` (lib) generated 1 warning (run `cargo fix --lib -p il-ai-receptionist-service` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> clients/web/tests/calendar_module_flow.rs:100:9
+    |
+100 |     let mut create = |payload: Value| {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `il-web-client` (test "calendar_module_flow") generated 1 warning (run `cargo fix --test "calendar_module_flow" -p il-web-client` to apply 1 suggestion)
+warning: `il-docs-service` (lib test) generated 1 warning (1 duplicate)
+warning: constant `DID_B_Q` is never used
+  --> servers/il-telephony-service/tests/cm13_cm16_flow.rs:31:7
+   |
+31 | const DID_B_Q: &str = "%2B14075550301";
+   |       ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `il-telephony-service` (test "cm13_cm16_flow") generated 1 warning
+warning: variable does not need to be mutable
+    --> crates/il-docs-core/src/lib.rs:2989:13
+     |
+2989 |         let mut h = DocHistory::new(base_doc());
+     |             ----^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `il-docs-core` (lib test) generated 1 warning (run `cargo fix --lib -p il-docs-core --tests` to apply 1 suggestion)
+warning: `il-alias-service` (lib test) generated 1 warning (1 duplicate)
+warning: `il-telephony-service` (lib test) generated 7 warnings (7 duplicates)
+warning: `il-ai-receptionist-service` (lib test) generated 1 warning (1 duplicate)
+warning: unused dependency `il-mail-core`
+  --> servers/il-alias-service/Cargo.toml:10:1
+   |
+10 | il-mail-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-mail-core`
+warning: `il-alias-service` (manifest) generated 1 warning
+warning: unused dependency `il-sync-core`
+  --> crates/il-drive-e2ee/Cargo.toml:11:1
+   |
+11 | il-sync-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-sync-core`
+warning: `il-drive-e2ee` (manifest) generated 1 warning
+warning: unused dependency `il-assistant-core`
+  --> clients/mobile-ffi/Cargo.toml:15:1
+   |
+15 | il-assistant-core.workspace = true
+   | ^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-assistant-core`
+warning: unused dependency `il-authenticator-core`
+  --> clients/mobile-ffi/Cargo.toml:16:1
+   |
+16 | il-authenticator-core.workspace = true
+   | ^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-authenticator-core`
+warning: unused dependency `il-docs-core`
+  --> clients/mobile-ffi/Cargo.toml:18:1
+   |
+18 | il-docs-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-docs-core`
+warning: unused dependency `il-drive-e2ee`
+  --> clients/mobile-ffi/Cargo.toml:19:1
+   |
+19 | il-drive-e2ee.workspace = true
+   | ^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-drive-e2ee`
+warning: unused dependency `il-mail-core`
+  --> clients/mobile-ffi/Cargo.toml:10:1
+   |
+10 | il-mail-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-mail-core`
+warning: unused dependency `il-meet-core`
+  --> clients/mobile-ffi/Cargo.toml:14:1
+   |
+14 | il-meet-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-meet-core`
+warning: unused dependency `il-photos-core`
+  --> clients/mobile-ffi/Cargo.toml:12:1
+   |
+12 | il-photos-core.workspace = true
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-photos-core`
+warning: unused dependency `il-vpn-core`
+  --> clients/mobile-ffi/Cargo.toml:13:1
+   |
+13 | il-vpn-core.workspace = true
+   | ^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-vpn-core`
+warning: unused dependency `il-wallet-core`
+  --> clients/mobile-ffi/Cargo.toml:17:1
+   |
+17 | il-wallet-core.workspace = true
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-wallet-core`
+warning: `il-mobile-ffi` (manifest) generated 9 warnings
+warning: unused dependency `il-drive-core`
+  --> crates/il-photos-core/Cargo.toml:10:1
+   |
+10 | il-drive-core.workspace = true
+   | ^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-drive-core`
+warning: `il-photos-core` (manifest) generated 1 warning
+warning: unused dependency `il-crypto`
+  --> crates/il-wallet-core/Cargo.toml:11:1
+   |
+11 | il-crypto.workspace = true
+   | ^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-crypto`
+warning: `il-wallet-core` (manifest) generated 1 warning
+warning: unused dependency `rail-circle`
+  --> servers/il-wallet-service/Cargo.toml:26:1
+   |
+26 | rail-circle.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `rail-circle`
+warning: `il-wallet-service` (manifest) generated 1 warning
+warning: unused dependency `il-assistant-core`
+  --> clients/web/Cargo.toml:21:1
+   |
+21 | il-assistant-core.workspace = true
+   | ^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-assistant-core`
+warning: unused dependency `il-authenticator-core`
+  --> clients/web/Cargo.toml:22:1
+   |
+22 | il-authenticator-core.workspace = true
+   | ^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-authenticator-core`
+warning: unused dependency `il-docs-core`
+  --> clients/web/Cargo.toml:24:1
+   |
+24 | il-docs-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-docs-core`
+warning: unused dependency `il-drive-e2ee`
+  --> clients/web/Cargo.toml:25:1
+   |
+25 | il-drive-e2ee.workspace = true
+   | ^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-drive-e2ee`
+warning: unused dependency `il-mail-core`
+  --> clients/web/Cargo.toml:16:1
+   |
+16 | il-mail-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-mail-core`
+warning: unused dependency `il-meet-core`
+  --> clients/web/Cargo.toml:20:1
+   |
+20 | il-meet-core.workspace = true
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-meet-core`
+warning: unused dependency `il-photos-core`
+  --> clients/web/Cargo.toml:18:1
+   |
+18 | il-photos-core.workspace = true
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-photos-core`
+warning: unused dependency `il-vpn-core`
+  --> clients/web/Cargo.toml:19:1
+   |
+19 | il-vpn-core.workspace = true
+   | ^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-vpn-core`
+warning: unused dependency `il-wallet-core`
+  --> clients/web/Cargo.toml:23:1
+   |
+23 | il-wallet-core.workspace = true
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `il-wallet-core`
+warning: `il-web-client` (manifest) generated 9 warnings
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-ada/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-ada` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-algo/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-algo` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-btc/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-btc` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-evm/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-evm` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-fednow/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-fednow` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-hbar/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-hbar` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-iota/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-iota` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-swift/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-swift` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-xdc/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-xdc` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-xlm/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-xlm` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-xmr/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-xmr` (manifest) generated 1 warning
+warning: unused dependency `il-iso20022`
+  --> crates/wallet-rails/rail-xrp/Cargo.toml:10:1
+   |
+10 | il-iso20022.workspace = true
+   | ^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `il-iso20022`
+warning: `rail-xrp` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running unittests src/lib.rs (target/debug/build/il-account-protection/91ebd6c082ea315d/out/il_account_protection-91ebd6c082ea315d)
+
+running 7 tests
+test tests::decision_composition_soft_stepup_hard_lock ... ok
+test tests::engine_isolates_accounts ... ok
+test tests::export_after_dormancy_fires_and_benign_twin_does_not ... ok
+test tests::haversine_known_distance ... ok
+test tests::failure_burst_fires_and_benign_twins_do_not ... ok
+test tests::impossible_travel_fires_and_benign_twin_does_not ... ok
+test tests::new_device_plus_new_geo_fires_and_benign_twins_do_not ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-account-protection/29dfa0122917192c/out/il_account_protection-29dfa0122917192c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-account-protection/717688fe66b2c5d9/out/api_flow-717688fe66b2c5d9)
+
+running 1 test
+test events_decision_isolation_and_auth ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-ai-receptionist-service/1e4130004935579d/out/il_ai_receptionist_service-1e4130004935579d)
+
+running 16 tests
+test tests::cm19_after_hours_actions_reuse_cm18_function ... ok
+test tests::after_hours_uses_the_fixed_offset_windows ... ok
+test tests::cm19_booking_never_self_confirms ... ok
+test tests::cm19_actions_seams_are_named_not_wired ... ok
+test tests::cm20_answer_availability_is_a_pure_tag_check ... ok
+test tests::cm20_coverage_covered_not_covered_fallback_and_unconfigured ... ok
+test tests::cm20_hygiene_seams_are_named_not_wired ... ok
+test tests::cm20_spam_evaluation_scores_only_reported_signals ... ok
+test tests::evaluate_name_match_wins_over_intent ... ok
+test tests::evaluate_never_invents_confidence ... ok
+test tests::evaluate_priority_orders_within_a_kind ... ok
+test tests::evaluate_routes_on_intent_with_adapter_confidence ... ok
+test tests::evaluate_no_intent_is_a_typed_unrouted_outcome ... ok
+test tests::evaluate_unmatched_and_cross_tenant_are_unrouted ... ok
+test tests::faq_lookup_matches_question_and_tags_case_insensitively ... ok
+test tests::seams_are_named_and_never_wired ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-ai-receptionist-service/7646b96bc35c3798/out/il_ai_receptionist_service-7646b96bc35c3798)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-ai-receptionist-service/4d32c6a10eaf4afb/out/api_flow-4d32c6a10eaf4afb)
+
+running 7 tests
+test health_and_capabilities_name_the_honesty_seams ... ok
+test api_routes_require_auth ... ok
+test kb_sources_crud_and_tenant_isolation ... ok
+test faq_crud_lookup_serves_stored_text_verbatim_and_isolates_tenants ... ok
+test routing_rules_crud_and_evaluate_endpoint ... ok
+test state_survives_restart_rebuild ... ok
+test sessions_record_decisions_seams_and_after_hours ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/cm19_flow.rs (target/debug/build/il-ai-receptionist-service/491ea7ab0c8d085c/out/cm19_flow-491ea7ab0c8d085c)
+
+running 8 tests
+test after_hours_actions_come_from_cm18_coverage ... ok
+test booking_decline_and_tenant_isolation ... ok
+test booking_request_never_self_confirms_and_decision_ingest_confirms ... ok
+test overflow_produces_session_shaped_decision_and_no_call_moves ... ok
+test actions_capabilities_and_auth ... ok
+test cm19_state_survives_restart ... ok
+test intake_capture_is_as_reported_and_follow_up_is_not_delivered ... ok
+test warm_transfer_context_is_verbatim_and_not_executed ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/cm20_flow.rs (target/debug/build/il-ai-receptionist-service/bb7ca5e4b0b2b808/out/cm20_flow-bb7ca5e4b0b2b808)
+
+running 7 tests
+test kb_answer_availability_by_language_tag ... ok
+test hygiene_capabilities_and_auth ... ok
+test cm20_state_survives_restart ... ok
+test no_language_typed_state_never_a_guessed_default ... ok
+test language_not_covered_with_and_without_configured_fallback ... ok
+test language_reported_and_switch_history_in_order ... ok
+test spam_verdicts_from_reported_signals_and_missing_signal_handling ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/build/il-alias-service/cd2582bfc17e7433/out/il_alias_service-cd2582bfc17e7433)
+
+running 3 tests
+test tests::email_shape_validation ... ok
+test tests::prover_token_mismatch_never_consults_prover ... ok
+test tests::resolver_unit_distinct_reasons ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-alias-service/3b6aa490e96fd2e7/out/il_alias_service-3b6aa490e96fd2e7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-alias-service/6e1c2031475776c0/out/api_flow-6e1c2031475776c0)
+
+running 13 tests
+test cross_account_alias_is_404 ... ok
+test custom_domain_alias_blocked_until_verified ... ok
+test deleted_alias_tombstone_distinct_from_unknown ... ok
+test domain_unverified_resolver_reason ... ok
+test domain_double_proves_and_alias_activates ... ok
+test domain_proof_not_wired_in_production ... ok
+test counters_increment_only_via_record_forward ... ok
+test generated_alias_activates_immediately ... ok
+test resolver_forwards_active_alias ... ok
+test state_survives_restart_via_json_store ... ok
+test unauthenticated_is_401_and_health_is_public ... ok
+test resolver_rejects_disabled_deleted_unknown_distinctly ... ok
+test target_validation_and_plus_address ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/build/il-assistant-core/eccaa96685ad5744/out/il_assistant_core-eccaa96685ad5744)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/core_behaviour.rs (target/debug/build/il-assistant-core/c07be9f597ff8c1c/out/core_behaviour-c07be9f597ff8c1c)
+
+running 10 tests
+test context_eviction_respects_budget_and_keeps_system ... ok
+test notwired_provider_is_the_production_default ... ok
+test prompt_builder_deterministic_order ... ok
+test run_turn_completes_after_tool_round_trip ... ok
+test run_turn_tool_error_policy ... ok
+test run_turn_max_steps_typed_outcome ... ok
+test spec_row_data_defaults ... ok
+test token_estimator_deterministic ... ok
+test tool_registry_duplicate_rejected ... ok
+test tool_pair_eviction_is_atomic ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-assistant-service/e391a4dae726987c/out/il_assistant_service-e391a4dae726987c)
+
+running 2 tests
+test tests::stored_assistant_message_requires_provenance_shape ... ok
+test tests::production_config_is_not_wired ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-assistant-service/578d0836ca0cfad5/out/il_assistant_service-578d0836ca0cfad5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-assistant-service/c99b29362df66ffb/out/api_flow-c99b29362df66ffb)
+
+running 7 tests
+test completion_not_wired_in_production_keeps_user_turn ... ok
+test assistant_append_rejected_no_provenance ... ok
+test policy_endpoint_reports_not_wired_honestly ... ok
+test completion_via_test_double_stores_provenance ... ok
+test cross_account_conversation_404 ... ok
+test conversation_crud_isolation ... ok
+test unauthenticated_401 ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/build/il-auth-service/632347be4aa8b1be/out/il_auth_service-632347be4aa8b1be)
+
+running 5 tests
+test webauthn::tests::missing_user_presence_and_wrong_challenge_are_rejected ... ok
+test webauthn::tests::valid_assertion_verifies_and_returns_new_count ... ok
+test webauthn::tests::wrong_rp_id_is_rejected ... ok
+test webauthn::tests::replayed_sign_count_is_rejected ... ok
+test webauthn::tests::tampered_signature_is_rejected ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/main.rs (target/debug/build/il-auth-service/845d64f23f04942e/out/il_auth_service-845d64f23f04942e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/suite_flow.rs (target/debug/build/il-auth-service/774ff8fd5de45ae6/out/suite_flow-774ff8fd5de45ae6)
+
+running 1 test
+test one_signin_across_two_services ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-authenticator-core/f6ed68a4b48ff7a4/out/il_authenticator_core-f6ed68a4b48ff7a4)
+
+running 29 tests
+test importers::tests::aegis_malformed_is_typed_error ... ok
+test importers::tests::aegis_skip_counting ... ok
+test importers::tests::aegis_happy_path ... ok
+test importers::tests::aegis_encrypted_is_typed_refusal ... ok
+test importers::tests::bitwarden_encrypted_and_malformed_are_typed ... ok
+test importers::tests::bitwarden_skip_counting ... ok
+test importers::tests::ente_happy_path ... ok
+test importers::tests::bitwarden_happy_path ... ok
+test importers::tests::ente_json_is_typed_refusal_and_bad_lines_skip ... ok
+test importers::tests::ga_migration_malformed_wire_is_typed_error ... ok
+test importers::tests::ga_migration_happy_path ... ok
+test importers::tests::export_otpauth_uris_round_trip ... ok
+test importers::tests::hostile_inputs_do_not_panic ... ok
+test importers::tests::lastpass_is_honest_typed_refusal ... ok
+test importers::tests::ga_migration_skip_counting ... ok
+test importers::tests::twofas_happy_path ... ok
+test importers::tests::twofas_malformed_is_typed_error ... ok
+test importers::tests::twofas_encrypted_is_typed_refusal ... ok
+test importers::tests::twofas_skip_counting ... ok
+test tests::invalid_inputs_are_rejected ... ok
+test tests::hotp_rfc4226_vectors ... ok
+test tests::otpauth_import_valid_and_malformed ... ok
+test tests::otpauth_uri_round_trip_and_item_codes ... ok
+test tests::envelope_validator_accepts_real_blobs_without_decrypting ... ok
+test tests::totp_rfc6238_vectors ... ok
+test tests::enroll_export_unlock_round_trip ... ok
+test tests::tampered_blob_fails ... ok
+test tests::pass_domain_blob_cannot_be_opened ... ok
+test tests::unlock_wrong_password_fails ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+
+     Running unittests src/lib.rs (target/debug/build/il-authenticator-service/b864ee18f80c364b/out/il_authenticator_service-b864ee18f80c364b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-authenticator-service/1bd93fad3df82746/out/il_authenticator_service-1bd93fad3df82746)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-authenticator-service/84cf122d4633d2aa/out/api_flow-84cf122d4633d2aa)
+
+running 5 tests
+test blob_validation_oversize_and_envelope_shape ... ok
+test device_list_revoke_flow_and_revoked_write_refused ... ok
+test cross_account_isolation ... ok
+test enrollment_round_trip_is_opaque_and_isolated ... ok
+test blob_put_get_round_trip_and_version_conflict_retry ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.22s
+
+     Running unittests src/lib.rs (target/debug/build/il-breach-watch/dcfeb9f60856646d/out/il_breach_watch-dcfeb9f60856646d)
+
+running 3 tests
+test tests::matcher_paused_and_other_account_watches_produce_nothing ... ok
+test tests::matcher_email_exact_domain_rule_and_phone ... ok
+test tests::normalization_rules ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-breach-watch/d83447db9907eb7d/out/il_breach_watch-d83447db9907eb7d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-breach-watch/8a85a3927ec6666b/out/api_flow-8a85a3927ec6666b)
+
+running 6 tests
+test domain_watch_matches_email_breach ... ok
+test cross_account_isolation_404 ... ok
+test ack_flow_and_unacked_filter ... ok
+test production_sync_not_wired_imports_nothing ... ok
+test test_double_feed_imports_and_findings_derive ... ok
+test watch_crud_and_duplicate_conflict ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-calendar-core/b26e6eabbc16d436/out/il_calendar_core-b26e6eabbc16d436)
+
+running 101 tests
+test tests::acl_grant_revoke_roles ... ok
+test tests::attachment_validation_is_typed ... ok
+test tests::byday_bymonthday_union_monthly_and_yearly_deduped ... ok
+test tests::attachments_enter_the_etag_order_insensitively ... ok
+test tests::byday_dtstart_after_first_period_occurrence_skips_without_count ... ok
+test tests::byday_monthly_ordinal_missing_position_skips_never_clamps ... ok
+test tests::byday_monthly_interval_and_exdate_count_discipline ... ok
+test tests::byday_monthly_plain_expands_every_such_weekday ... ok
+test tests::byday_monthly_ordinal_positive_negative_and_mixed ... ok
+test tests::byday_parse_render_round_trips_and_canonical_order ... ok
+test tests::byday_refusals_are_typed ... ok
+test tests::bymonth_invalid_values_are_typed_in_parser_and_validate ... ok
+test tests::bymonth_daily_limit_stops_at_boundary_and_resumes ... ok
+test tests::bymonth_monthly_dtstart_month_unlisted_starts_at_first_listed ... ok
+test tests::byday_yearly_plain_and_ordinal_counts_within_the_year ... ok
+test tests::bymonth_monthly_limit_fires_only_in_listed_months ... ok
+test tests::bymonth_weekly_limit ... ok
+test tests::bymonth_parse_render_round_trips_and_canonical_order ... ok
+test tests::bymonth_yearly_bare_rule_expands_dtstart_day_into_listed_months ... ok
+test tests::bymonth_yearly_plain_byday_within_listed_months ... ok
+test tests::bymonth_yearly_ordinal_byday_counts_within_month_not_year ... ok
+test tests::bymonth_yearly_bymonthday_within_listed_months_only ... ok
+test tests::bymonth_yearly_union_byday_bymonthday_within_listed_months ... ok
+test tests::bymonthday_daily_and_weekly_are_limits ... ok
+test tests::bymonthday_interval_and_count_pre_exdate_discipline ... ok
+test tests::bymonthday_invalid_values_are_typed_in_parser_and_validate ... ok
+test tests::bymonthday_monthly_expand_skips_nonexistent_never_clamps ... ok
+test tests::bymonthday_yearly_applies_within_every_month ... ok
+test tests::bymonthday_monthly_negative_counts_from_month_end_and_leap_february ... ok
+test tests::bysetpos_composes_with_time_expansion_within_period ... ok
+test tests::bymonthday_parse_render_round_trips_and_canonical_order ... ok
+test tests::bysetpos_count_is_post_selection_and_exdate_removes_selected_without_replacement ... ok
+test tests::bysetpos_dtstart_mid_period_counts_full_period_set ... ok
+test tests::bysetpos_interval_steps_periods_in_phase ... ok
+test tests::bysetpos_invalid_values_are_typed_in_parser_and_validate ... ok
+test tests::bysetpos_last_weekday_of_month_classic ... ok
+test tests::bysetpos_parse_render_round_trips_and_canonical_order ... ok
+test tests::bysetpos_until_bounds_selected_occurrences ... ok
+test tests::bysetpos_applies_at_weekly_yearly_daily_and_subdaily_periods ... ok
+test tests::bytime_expands_within_each_selected_day ... ok
+test tests::bytime_values_are_range_validated_in_parser_and_validate ... ok
+test tests::bytime_zero_values_expand_and_absent_parts_inherit_dtstart ... ok
+test tests::byweekno_byday_selects_weekdays_within_listed_weeks ... ok
+test tests::byweekno_bymonth_excludes_outside_days_and_bymonthday_unions ... ok
+test tests::byweekno_negative_counts_from_last_week_and_missing_53_skips ... ok
+test tests::byweekno_refusals_are_typed ... ok
+test tests::byweekno_yearly_expands_every_day_of_listed_weeks ... ok
+test tests::byyearday_366_skips_in_nonleap_year_and_fires_in_leap ... ok
+test tests::byyearday_byweekno_invalid_values_are_typed_in_parser_and_validate ... ok
+test tests::byyearday_byweekno_parse_render_round_trips_and_canonical_order ... ok
+test tests::byyearday_composes_with_bytime_expansion ... ok
+test tests::byyearday_count_pre_exdate_and_byweekno_interval_stepping ... ok
+test tests::byyearday_limits_daily_weekly_monthly_and_subdaily ... ok
+test tests::byyearday_yearly_bymonth_limits_and_union_with_byday_bymonthday ... ok
+test tests::byyearday_yearly_expands_listed_days_and_negative_counts_from_year_end ... ok
+test tests::etag_changes_on_edit_and_conditional_write_fails_stale ... ok
+test tests::exdate_removes_exactly_one_subdaily_expanded_time ... ok
+test tests::free_busy_merges_overlaps ... ok
+test tests::hourly_steps_from_dtstart_across_midnight_with_interval ... ok
+test tests::iso_week_helpers_match_system_date_fixtures ... ok
+test tests::minutely_and_secondly_step_at_their_units ... ok
+test tests::monthly_byday_with_byhour_time_expansion ... ok
+test tests::monthly_interval ... ok
+test tests::non_recurring_event_expands_once ... ok
+test tests::reminder_due_window ... ok
+test tests::bysetpos_without_other_by_parts_applies_to_stepped_period_set ... ok
+test tests::rrule_daily_count_terminates ... ok
+test tests::rrule_parser_rejects_outside_the_subset ... ok
+test tests::rrule_until_and_exdate ... ok
+test tests::rrule_weekly_byday_expands_correctly ... ok
+test tests::split_at_first_and_last_occurrence ... ok
+test tests::split_bymonth_series_union_equals_original ... ok
+test tests::split_bymonthday_series_union_equals_original ... ok
+test tests::split_bysetpos_series_union_equals_original ... ok
+test tests::split_byweekno_series_union_equals_original ... ok
+test tests::split_count_series_union_equals_original ... ok
+test tests::split_exdates_partition_and_excluded_split_point ... ok
+test tests::split_monthly_ordinal_byday_series_union_equals_original ... ok
+test tests::split_open_ended_series_stays_open_on_tail ... ok
+test tests::split_rejects_bad_points_and_non_recurring ... ok
+test tests::split_subdaily_series_union_equals_original ... ok
+test tests::split_until_series_keeps_until_on_tail ... ok
+test tests::split_weekly_byday_midweek_keeps_phase_and_count ... ok
+test tests::split_wkst_weekly_series_union_equals_original ... ok
+test tests::store_split_is_atomic_and_logs_both_halves ... ok
+test tests::subdaily_bytime_rfc_table_cells ... ok
+test tests::subdaily_count_and_until_at_second_precision ... ok
+test tests::subdaily_day_parts_limit_by_day ... ok
+test tests::subdaily_freqs_and_bytime_parse_render_round_trip ... ok
+test tests::sync_changes_since_token_reports_create_update_delete ... ok
+test tests::wkst_bysetpos_weekly_grouping_follows_the_wkst_week ... ok
+test tests::wkst_byweekno_negative_counts_from_last_su_week ... ok
+test tests::wkst_byweekno_year_boundary_and_selection_follow_su_weeks ... ok
+test tests::wkst_does_not_shift_monthly_periods ... ok
+test tests::wkst_invalid_tokens_are_typed_in_parser ... ok
+test tests::wkst_parse_render_and_canonicalization ... ok
+test tests::wkst_week_helpers_mo_matches_iso_and_su_derived_by_hand ... ok
+test tests::wkst_weekly_interval_two_phase_differs_mo_vs_su ... ok
+test tests::bysetpos_step_cap_terminates_like_the_unselected_rule ... ok
+test tests::subdaily_step_cap_bounds_generation_like_day_rules ... ok
+test tests::bysetpos_out_of_range_position_skips_never_clamps ... ok
+
+test result: ok. 101 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/ics.rs (target/debug/build/il-calendar-core/dbc9cc4b8c021c86/out/ics-dbc9cc4b8c021c86)
+
+running 11 tests
+test all_day_event_renders_date_forms ... ok
+test attachments_render_attach_uri_form ... ok
+test attendees_and_reminders_render_from_core_data ... ok
+test expanded_form_all_day_instances_use_date_forms ... ok
+test plain_event_serializes_byte_for_byte ... ok
+test expanded_form_renders_one_instance_per_occurrence ... ok
+test long_lines_fold_at_75_octets_without_splitting_utf8 ... ok
+test text_values_are_escaped_per_rfc ... ok
+test recurring_event_renders_canonical_rrule_and_exdate ... ok
+test serialization_is_deterministic_and_order_canonical ... ok
+test timezone_names_are_not_emitted_and_instants_stay_utc ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ics_import.rs (target/debug/build/il-calendar-core/9f605b99a175cfcf/out/ics_import-9f605b99a175cfcf)
+
+running 24 tests
+test binary_attach_is_a_typed_rejection_never_a_fake_reference ... ok
+test bymonth_imports_and_still_refuses_siblings ... ok
+test attachments_round_trip_multiple_forms ... ok
+test byday_widening_imports_new_forms_and_still_refuses_the_rest ... ok
+test bymonthday_imports_and_still_refuses_siblings ... ok
+test bysetpos_imports_and_invalid_wkst_still_refuses ... ok
+test bymonth_round_trip_export_import_byte_equal ... ok
+test bytime_still_refuses_siblings ... ok
+test bysetpos_round_trip_export_import_byte_equal ... ok
+test byyearday_byweekno_round_trip_export_import_byte_equal ... ok
+test bymonthday_round_trip_export_import_byte_equal ... ok
+test byyearday_byweekno_import_and_still_refuses_siblings ... ok
+test foreign_attach_forms_import_as_references ... ok
+test date_forms_duration_and_rfc_defaults ... ok
+test end_relative_alarm_trigger_converts_to_start_offset ... ok
+test non_vevent_components_are_rejected_and_vtimezone_is_a_warning ... ok
+test lf_endings_unfolding_and_escapes_in_foreign_text ... ok
+test honesty_rejections_are_typed_and_per_event ... ok
+test ordinal_byday_round_trip_export_import_byte_equal ... ok
+test warnings_name_every_model_external_loss ... ok
+test whole_file_failures_import_nothing ... ok
+test round_trip_corpus_export_import_equals_originals ... ok
+test subdaily_and_bytime_import_and_round_trip_byte_equal ... ok
+test wkst_imports_and_round_trip_byte_equal ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/itip.rs (target/debug/build/il-calendar-core/0d4ae50f70378e88/out/itip-0d4ae50f70378e88)
+
+running 3 tests
+test itip_message_carries_method_sequence_and_organizer ... ok
+test plain_export_has_no_itip_properties_and_itip_body_matches_it ... ok
+test itip_organizer_never_invents_an_address_for_a_non_email_identity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/overrides.rs (target/debug/build/il-calendar-core/42d34c6235c0a115/out/overrides-42d34c6235c0a115)
+
+running 18 tests
+test due_reminders_follow_moved_override_and_skip_cancelled ... ok
+test expand_override_beyond_generation_end_moved_into_window_appears ... ok
+test expand_override_moved_out_of_window_disappears ... ok
+test expand_override_cancelled_instance_absent_but_consumes_count ... ok
+test expanded_renderer_uses_override_payload ... ok
+test export_all_day_detached_uses_date_forms ... ok
+test expand_override_replaces_occurrence_and_sorts_by_new_start ... ok
+test export_renders_master_then_detached_with_recurrence_id ... ok
+test free_busy_reflects_moved_and_cancelled_overrides ... ok
+test import_detached_attaches_order_independent ... ok
+test export_import_reexport_byte_equal_with_moved_and_cancelled ... ok
+test override_etag_covers_overrides ... ok
+test import_detached_rejections_are_typed ... ok
+test override_for_non_generated_recurrence_id_refused ... ok
+test override_replace_and_delete_return_instance_to_master_form ... ok
+test split_at_cancelled_override_point_is_excluded_and_at_live_override_works ... ok
+test override_on_exdated_occurrence_refused_at_core_api_and_draft_paths ... ok
+test split_partitions_overrides_and_union_of_expansions_holds ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-calendar-service/2de4a0552b30b644/out/il_calendar_service-2de4a0552b30b644)
+
+running 32 tests
+test tests::calendar_filter_time_range_uses_core_expand ... ok
+test tests::discovery_responses_derive_the_principal_from_the_identity ... ok
+test tests::draft_validation_is_the_cores ... ok
+test tests::itip_sequence_extraction_reads_only_the_envelope_line ... ok
+test tests::pre_lane_store_loads_with_no_inbox_state ... ok
+test tests::persisted_changes_since_mirrors_the_core ... ok
+test tests::pre_lane_store_loads_with_no_scheduling_state ... ok
+test tests::pre_lane_event_json_loads_with_no_attachments ... ok
+test tests::recurrence_bymonth_flows_through_the_core_and_serde_shape ... ok
+test tests::recurrence_byyearday_byweekno_flows_through_the_core_and_serde_shape ... ok
+test tests::recurrence_bysetpos_flows_through_the_core_and_serde_shape ... ok
+test tests::recurrence_monthly_yearly_byday_flows_through_the_core ... ok
+test tests::recurrence_bymonthday_flows_through_the_core_and_serde_shape ... ok
+test tests::recurrence_input_string_and_object_both_go_through_the_core ... ok
+test tests::reminder_input_accepts_bare_offset_and_object ... ok
+test tests::recurrence_subdaily_bytime_flows_through_the_core_and_serde_shape ... ok
+test tests::recurrence_shape_parsing_and_shaped_rendering ... ok
+test tests::recurrence_wkst_flows_through_the_core_and_serde_shape ... ok
+test tests::schedule_response_document_reports_each_recipient_truthfully ... ok
+test tests::scheduling_address_normalization_and_local_recognition ... ok
+test tests::smtp_binding_is_unwired_without_a_host ... ok
+test tests::smtp_binding_defaults_and_overrides ... ok
+test tests::single_event_ics_round_trips_the_master_byte_stable ... ok
+test tests::smtp_binding_refuses_a_bad_port_and_tolerates_a_bad_timeout ... ok
+test tests::smtp_message_rendering_stuffs_dots_and_normalizes_crlf ... ok
+test tests::utc_datetime_format_round_trips_the_parser ... ok
+test tests::utc_datetime_parser_is_strict ... ok
+test tests::subscription_link_view_is_metadata_only_and_record_holds_only_the_hash ... ok
+test tests::smtp_message_rendering_refuses_header_breakout ... ok
+test tests::vfreebusy_document_renders_the_core_intervals_verbatim ... ok
+test tests::xml_escape_and_element_text ... ok
+test tests::xml_tree_parser_reads_structure_attrs_and_text ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/build/il-calendar-service/8bbdf1cb406ed955/out/il_calendar_service-8bbdf1cb406ed955)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-calendar-service/403e5f4e4019b828/out/api_flow-403e5f4e4019b828)
+
+running 11 tests
+test event_attachments_crud_and_whole_event_replace ... ok
+test event_crud_with_recurrence_round_trip ... ok
+test export_is_json_and_ics ... ok
+test calendar_crud_and_owner_isolation ... ok
+test ics_export_acl_matches_json_and_rrule_is_the_core_string ... ok
+test range_query_returns_expanded_occurrences ... ok
+test calendar_sharing_view_vs_edit_enforced ... ok
+test reminders_attach_and_read_back ... ok
+test state_survives_restart_rebuild ... ok
+test rsvp_status_update_tracked ... ok
+test split_this_and_following_via_put ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/c10_visibility.rs (target/debug/build/il-calendar-service/307f1ae0dc3507c1/out/c10_visibility-307f1ae0dc3507c1)
+
+running 4 tests
+test c10_dav_detail_surfaces_hide_event_details_from_a_stranger ... ok
+test c10_json_detail_surfaces_hide_event_details_from_a_stranger ... ok
+test c10_freebusy_answers_carry_intervals_only_no_details ... ok
+test c10_attendee_without_a_grant_reads_only_their_own_inbox_copy ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/caldav_flow.rs (target/debug/build/il-calendar-service/bfa198cc9ab70763/out/caldav_flow-bfa198cc9ab70763)
+
+running 4 tests
+test dav_attach_round_trips_between_dav_and_json ... ok
+test caldav_propfind_depth_escaping_and_acl ... ok
+test caldav_sync_two_way_end_to_end_and_restart ... ok
+test caldav_resource_crud_and_preconditions ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/dav_expand_flow.rs (target/debug/build/il-calendar-service/735adfd92d15e058/out/dav_expand_flow-735adfd92d15e058)
+
+running 7 tests
+test expand_returns_instances_instead_of_the_master ... ok
+test filter_selects_resources_and_expand_bounds_instances ... ok
+test expansion_cap_is_a_typed_error_never_a_truncation ... ok
+test limit_recurrence_set_without_expand_bounds_the_set ... ok
+test expand_and_limit_ranges_are_required_and_strict ... ok
+test limit_with_expand_clips_to_the_intersection ... ok
+test multiget_serves_the_shaped_forms ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/dav_freebusy_discovery.rs (target/debug/build/il-calendar-service/5985b697bee49472/out/dav_freebusy_discovery-5985b697bee49472)
+
+running 3 tests
+test freebusy_report_agrees_with_the_json_freebusy_answer ... ok
+test discovery_principal_home_and_well_known ... ok
+test freebusy_report_home_target_and_typed_refusals ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/dav_query_flow.rs (target/debug/build/il-calendar-service/ff0f505151bcc682/out/dav_query_flow-ff0f505151bcc682)
+
+running 5 tests
+test caldav_advertisement_matches_implementation ... ok
+test calendar_query_text_filters_and_prop_selection ... ok
+test calendar_query_refusals_are_typed ... ok
+test calendar_multiget_mixed_hrefs ... ok
+test calendar_query_time_range_agrees_with_json_range ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/dav_scheduling_post.rs (target/debug/build/il-calendar-service/c746f4349264169c/out/dav_scheduling_post-c746f4349264169c)
+
+running 8 tests
+test dav_post_originator_mismatch_is_refused_403_and_processes_nothing ... ok
+test dav_post_cancel_delivers_and_removes_the_event_like_json_delete ... ok
+test dav_post_reply_applies_through_the_json_reply_path ... ok
+test dav_post_request_mixed_recipients_report_truthful_per_recipient_statuses ... ok
+test dav_post_scheduling_state_survives_restart ... ok
+test dav_post_refusals_for_unsupported_methods_and_malformed_bodies ... ok
+test dav_post_with_wired_adapter_sends_non_local_and_still_delivers_local_internally ... ok
+test dav_put_generates_no_scheduling_and_advertisements_stay_truthful ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/ics_import.rs (target/debug/build/il-calendar-service/97b0725396061946/out/ics_import-97b0725396061946)
+
+running 6 tests
+test imported_events_survive_restart_rebuild ... ok
+test import_acl_viewer_forbidden_stranger_not_found ... ok
+test import_carries_uri_attachments_and_rejects_binary ... ok
+test partial_import_lands_good_events_and_names_rejections ... ok
+test malformed_file_is_400_and_imports_nothing ... ok
+test export_then_import_round_trips_into_another_calendar ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/itip_scheduling.rs (target/debug/build/il-calendar-service/8454ae1ada7c7f8d/out/itip_scheduling-8454ae1ada7c7f8d)
+
+running 6 tests
+test fake_adapter_proves_the_sent_path_and_sequence_progression ... ok
+test adapter_error_is_recorded_and_email_sent_stays_false ... ok
+test delivery_records_and_reply_audit_survive_restart ... ok
+test itip_reply_applies_partstat_to_the_rsvp_field_and_audits ... ok
+test unconfigured_default_generates_not_wired_records_and_email_sent_stays_false ... ok
+test itip_reply_refusals_are_typed_audited_and_never_resurrect ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/overrides_flow.rs (target/debug/build/il-calendar-service/72619d90e3e6323c/out/overrides_flow-72619d90e3e6323c)
+
+running 9 tests
+test dav_expanded_form_reflects_overrides ... ok
+test dav_put_with_invalid_detached_component_is_a_typed_400 ... ok
+test export_and_subscription_feed_carry_detached_components ... ok
+test dav_get_returns_master_plus_detached_and_put_accepts_it_back ... ok
+test freebusy_json_and_dav_agree_on_moved_and_cancelled_overrides ... ok
+test override_pre_l147_event_json_loads_without_overrides ... ok
+test override_membership_and_exdate_conflict_are_typed_400s ... ok
+test override_crud_json_api_event_view_and_change_log ... ok
+test override_acl_matches_event_writes_and_stranger_gets_no_detail ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/provider_import.rs (target/debug/build/il-calendar-service/3bbfd8baff15294b/out/provider_import-3bbfd8baff15294b)
+
+running 8 tests
+test caldav_env_gate_requires_a_url ... ok
+test https_provider_url_is_refused_naming_tls_pre_socket ... ok
+test provider_401_is_a_typed_502_and_imports_nothing ... ok
+test malformed_multistatus_is_a_typed_failure_and_imports_nothing ... ok
+test unconfigured_adapter_is_typed_and_opens_no_socket ... ok
+test crlf_in_provider_password_is_refused_pre_socket ... ok
+test viewer_cannot_import_from_provider ... ok
+test provider_import_stores_both_events_end_to_end ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/smtp_mail_adapter.rs (target/debug/build/il-calendar-service/4727199a5d085109/out/smtp_mail_adapter-4727199a5d085109)
+
+running 6 tests
+test smtp_adapter_refuses_header_breakout_before_any_connection ... ok
+test smtp_adapter_reports_a_connect_failure ... ok
+test smtp_adapter_reports_a_refused_greeting ... ok
+test smtp_adapter_reports_a_recipient_rejection_as_a_typed_failure ... ok
+test smtp_adapter_delivers_the_invitation_to_the_fake_server ... ok
+test service_records_sent_and_email_sent_true_with_the_smtp_adapter ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/subscription_links.rs (target/debug/build/il-calendar-service/28d30e2d3dd75954/out/subscription_links-28d30e2d3dd75954)
+
+running 6 tests
+test feed_is_live_events_added_after_creation_appear ... ok
+test old_shape_store_without_links_field_loads_intact ... ok
+test create_then_feed_matches_authenticated_export_and_raw_token_is_never_stored ... ok
+test links_survive_restart_and_revocation_stays_revoked ... ok
+test revoked_expired_and_unknown_tokens_are_indistinguishable_404s ... ok
+test subscription_link_access_control_matches_calendar_conventions ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/build/il-carrier-core/4f270388f87ded3e/out/il_carrier_core-4f270388f87ded3e)
+
+running 19 tests
+test tests::adapter_with_credentials_still_makes_no_network_calls ... ok
+test tests::attest_allows_in_inventory_did_on_its_carrier ... ok
+test tests::attest_allows_verified_caller_id_and_refuses_voipms_inherited ... ok
+test tests::attest_refuses_did_on_wrong_carrier ... ok
+test tests::fax_job_illegal_transitions ... ok
+test tests::attest_refuses_unknown_did ... ok
+test tests::cost_table_matches_spec_list_prices ... ok
+test tests::number_defaults_follow_spec ... ok
+test tests::message_job_state_machine ... ok
+test tests::fax_job_legal_transitions ... ok
+test tests::registry_assign_resolve_release ... ok
+test tests::registry_double_assign_rejected ... ok
+test tests::registry_release_unknown_and_wrong_tenant ... ok
+test tests::registry_tenant_isolation ... ok
+test tests::routing_fails_over_when_primary_unhealthy ... ok
+test tests::routing_errors_when_none_healthy ... ok
+test tests::signalwire_adapter_seam_not_configured_without_credentials ... ok
+test tests::telnyx_adapter_seam_not_configured_without_credentials ... ok
+test tests::routing_picks_primary_when_healthy ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-contacts-core/ba8540cab2f5b89e/out/il_contacts_core-ba8540cab2f5b89e)
+
+running 25 tests
+test tests::acl_grant_revoke_roles ... ok
+test tests::anniversary_create_update_round_trip_and_validation ... ok
+test tests::csv_anniversary_round_trip_alias_and_rejection ... ok
+test tests::csv_import_aliases_and_derived_display_name ... ok
+test tests::book_delete_tombstones_contacts ... ok
+test tests::csv_import_bad_rows_rejected_siblings_import ... ok
+test tests::csv_export_exact_bytes ... ok
+test tests::csv_import_unknown_column_reported_rows_still_import ... ok
+test tests::csv_multi_valued_slots_survive_round_trip ... ok
+test tests::conditional_write_stale_etag_fails ... ok
+test tests::csv_round_trip_mapped_fields_exact ... ok
+test tests::etag_stable_and_changes_on_edit ... ok
+test tests::export_book_csv_uses_book_order ... ok
+test tests::duplicates_by_email_and_phone ... ok
+test tests::export_book_vcf_contains_all_cards ... ok
+test tests::merge_anniversary_target_wins_when_present ... ok
+test tests::merge_cross_book_and_self_are_typed_errors_and_change_nothing ... ok
+test tests::merge_notes_fill_and_identical_notes_not_combined ... ok
+test tests::merge_unions_fills_notes_report_and_changelog ... ok
+test tests::sync_changes_since_reports_create_update_delete ... ok
+test tests::search_substring_and_group_filter ... ok
+test tests::vcard3_parse_and_unfolding ... ok
+test tests::vcard_anniversary_parse_variants ... ok
+test tests::vcard_malformed_typed_error ... ok
+test tests::vcard_round_trip_full_fixture ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-contacts-service/978d205c82c37c7f/out/il_contacts_service-978d205c82c37c7f)
+
+running 12 tests
+test tests::discovery_responses_derive_the_principal_from_the_identity ... ok
+test tests::addressbook_filter_semantics ... ok
+test tests::anniversary_error_code_and_legacy_record_load ... ok
+test tests::csv_error_codes_name_the_variant ... ok
+test tests::draft_validation_is_the_cores ... ok
+test tests::search_scan_matches_the_core_semantics ... ok
+test tests::merge_error_codes_name_the_core_variant ... ok
+test tests::persisted_changes_since_mirrors_the_core ... ok
+test tests::vcard_error_codes_name_the_variant ... ok
+test tests::xml_escape_and_element_text ... ok
+test tests::split_vcards_keeps_an_unterminated_tail_as_its_own_card ... ok
+test tests::xml_tree_parser_reads_structure_attrs_and_text ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-contacts-service/8d44d5863f434693/out/il_contacts_service-8d44d5863f434693)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-contacts-service/47e70ba63525738b/out/api_flow-47e70ba63525738b)
+
+running 12 tests
+test anniversary_http_flow ... ok
+test contact_crud_with_etag_precondition ... ok
+test book_sharing_view_vs_edit_enforced ... ok
+test book_crud_and_owner_isolation ... ok
+test contact_merge_trash_recovery_and_access ... ok
+test groups_labels_filter ... ok
+test csv_export_import_round_trip_and_access ... ok
+test state_survives_restart_rebuild ... ok
+test search_and_favorites ... ok
+test vcard_import_bad_card_typed_error_not_silent ... ok
+test trash_and_restore_round_trip ... ok
+test vcard_export_import_round_trip ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/carddav_flow.rs (target/debug/build/il-contacts-service/cd2f3a86fd3a3d3e/out/carddav_flow-cd2f3a86fd3a3d3e)
+
+running 3 tests
+test carddav_propfind_depth_escaping_and_acl ... ok
+test carddav_sync_two_way_end_to_end_and_restart ... ok
+test carddav_resource_crud_and_preconditions ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/dav_discovery_flow.rs (target/debug/build/il-contacts-service/e744233d2616610a/out/dav_discovery_flow-e744233d2616610a)
+
+running 1 test
+test discovery_principal_home_and_well_known ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/dav_query_flow.rs (target/debug/build/il-contacts-service/a155c90a5ae73c5d/out/dav_query_flow-a155c90a5ae73c5d)
+
+running 4 tests
+test carddav_advertisement_matches_implementation ... ok
+test addressbook_query_refusals_are_typed ... ok
+test addressbook_multiget_mixed_hrefs ... ok
+test addressbook_query_filters_and_search_agreement ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/debug/build/il-crypto/d5cd0d1fc0a6f789/out/il_crypto-d5cd0d1fc0a6f789)
+
+running 5 tests
+test tests::aead_round_trip_and_tamper ... ok
+test tests::aes_gcm_zero_vector ... ok
+test tests::hkdf_rfc5869_test_case_1 ... ok
+test tests::hkdf_domain_separation ... ok
+test tests::kdf_deterministic_and_salted ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+
+     Running unittests src/lib.rs (target/debug/build/il-dns-filter/4bdb57afdf8acbea/out/il_dns_filter-4bdb57afdf8acbea)
+
+running 4 tests
+test tests::decide_normalizes_and_membership_is_exact_only ... ok
+test tests::decide_precedence_allow_beats_block_beats_list ... ok
+test tests::decide_wildcard_subdomain_not_apex_and_off_and_blocklists_mode ... ok
+test tests::query_log_cap_is_per_profile ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/build/il-dns-filter/7973d08dfed5adb0/out/il_dns_filter-7973d08dfed5adb0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-dns-filter/43180e42ebf61e2d/out/api_flow-43180e42ebf61e2d)
+
+running 7 tests
+test production_sync_not_wired_imports_nothing ... ok
+test decision_normalizes_case_and_trailing_dot ... ok
+test list_membership_blocks_via_test_double_only ... ok
+test custom_block_and_allow_precedence ... ok
+test query_log_records_only_via_endpoint ... ok
+test wildcard_matches_subdomain_not_apex ... ok
+test profile_crud_isolation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-docs-core/3c934963a32d4dce/out/il_docs_core-3c934963a32d4dce)
+
+running 31 tests
+test tests::accept_conflict_when_insert_target_block_deleted ... ok
+test tests::accept_transforms_against_later_ops_and_attributes ... ok
+test tests::accept_conflict_when_target_consumed_by_later_delete ... ok
+test tests::accept_multi_op_sequence_transforms_as_a_sequence ... ok
+test tests::comment_anchor_and_resolve ... ok
+test tests::convergence_table_cells_different_and_same ... ok
+test tests::convergence_two_replicas_same_opset ... ok
+test tests::crc32_known_vectors ... ok
+test tests::delete_vs_insert_transform ... ok
+test tests::convergence_structure_vs_cell_and_insert_ties ... ok
+test tests::docx_empty_document_is_a_valid_minimum_package ... ok
+test tests::docx_no_links_has_no_document_rels_part ... ok
+test tests::export_html_escapes ... ok
+test tests::docx_parts_and_feature_mapping ... ok
+test tests::docx_xml_hostile_content_is_escaped ... ok
+test tests::export_markdown_exact ... ok
+test tests::export_markdown_table_and_image_exact ... ok
+test tests::format_range_applies ... ok
+test tests::history_snapshot_replay_with_table_ops ... ok
+test tests::reject_never_touches_document_and_is_terminal ... ok
+test tests::docx_export_is_byte_deterministic ... ok
+test tests::propose_never_mutates_document ... ok
+test tests::malformed_op_typed_errors ... ok
+test tests::table_and_image_validation_typed_errors ... ok
+test tests::suggestions_over_table_content_rejected_view_renders_tables ... ok
+test tests::table_cell_text_and_structure_ops ... ok
+test tests::snapshot_at_version_replays ... ok
+test tests::transform_concurrent_inserts_same_offset ... ok
+test tests::undo_insert_and_delete ... ok
+test tests::zip_stored_round_trip_via_independent_reader ... ok
+test tests::view_marks_pending_and_exports_stay_clean ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-docs-service/c55799d1eec9391f/out/il_docs_service-c55799d1eec9391f)
+
+running 5 tests
+test tests::base64_encode_known_vectors ... ok
+test tests::plain_text_renders_only_core_constructs ... ok
+test tests::stamp_actor_rewrites_actor_preserving_payload ... ok
+test tests::plain_text_renders_table_and_image ... ok
+test tests::stamp_actor_rewrites_table_ops_preserving_payload ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-docs-service/046b36b6f52d7656/out/il_docs_service-046b36b6f52d7656)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-docs-service/a7650b6ab79eb77b/out/api_flow-a7650b6ab79eb77b)
+
+running 8 tests
+test export_text_and_markdown_match_core_model ... ok
+test delete_removes_from_list_and_get_404 ... ok
+test stale_base_revision_conflicts_409 ... ok
+test op_post_advances_revision_and_log_feeds_second_client ... ok
+test create_get_list_isolation ... ok
+test state_survives_restart_via_json_store ... ok
+test unauthenticated_401 ... ok
+test viewer_cannot_post_ops ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/x1_flow.rs (target/debug/build/il-docs-service/c1124eb0f97e771e/out/x1_flow-c1124eb0f97e771e)
+
+running 3 tests
+test pre_lane_document_loads_unchanged ... ok
+test suggestion_over_table_content_typed_400_whole_block_works ... ok
+test table_and_image_round_trip_and_restart ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/x3_flow.rs (target/debug/build/il-docs-service/3faa319e82c0536d/out/x3_flow-3faa319e82c0536d)
+
+running 5 tests
+test suggested_view_marks_pending_and_export_stays_clean ... ok
+test suggestion_conflict_409_and_reject_flow ... ok
+test comments_and_suggestions_survive_restart ... ok
+test comments_crud_acl_and_anchor_rules ... ok
+test suggestion_propose_accept_transforms_and_attributes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/x7_flow.rs (target/debug/build/il-docs-service/057207598e42de53/out/x7_flow-057207598e42de53)
+
+running 2 tests
+test docx_export_acl_matches_other_exports ... ok
+test docx_export_envelope_decodes_to_core_bytes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-drive-core/2319a2e3573305b6/out/il_drive_core-2319a2e3573305b6)
+
+running 9 tests
+test tests::cycle_rejection ... ok
+test tests::permanent_delete_frees_quota ... ok
+test tests::acl_inheritance_highest_role_and_owner_grant_rule ... ok
+test tests::quota_sums_across_owners_into_the_pool ... ok
+test tests::share_link_expiry_revocation_and_password ... ok
+test tests::share_link_import_restores_hashed_link_across_rebuild ... ok
+test tests::sibling_name_collision_case_insensitive ... ok
+test tests::trash_keeps_previously_trashed_children_trashed ... ok
+test tests::trash_restore_round_trip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-drive-e2ee/61ac4f8c713b6bbc/out/il_drive_e2ee-61ac4f8c713b6bbc)
+
+running 6 tests
+test tests::metadata_blob_round_trip ... ok
+test tests::reordered_chunks_fail ... ok
+test tests::wrap_unwrap_and_folder_keys ... ok
+test tests::tampered_chunk_fails ... ok
+test tests::truncated_and_wrong_key_fail ... ok
+test tests::multi_chunk_round_trip ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running unittests src/lib.rs (target/debug/build/il-drive-service/20a061141ec30bfc/out/il_drive_service-20a061141ec30bfc)
+
+running 8 tests
+test tests::prune_never_removes_current_and_off_window_keeps_ancient_versions ... ok
+test tests::append_version_applies_age_pruning_on_write ... ok
+test tests::prune_window_boundary_is_inclusive ... ok
+test tests::prune_removes_version_inside_count_but_past_window ... ok
+test tests::resolve_retention_policy_defaults_fallbacks_and_adjustability ... ok
+test tests::retention_window_vocabulary_is_exactly_the_spec_presets ... ok
+test tests::retention_profiles_match_the_spec_tiers ... ok
+test tests::prune_removes_version_inside_window_but_beyond_count ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-drive-service/d0808d6d07ea14e1/out/il_drive_service-d0808d6d07ea14e1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-drive-service/04c35d5ad20dd66f/out/api_flow-04c35d5ad20dd66f)
+
+running 11 tests
+test move_into_descendant_and_name_collision_are_typed ... ok
+test blob_size_mismatch_is_rejected ... ok
+test revoked_share_link_stays_revoked_after_restart ... ok
+test old_shape_store_without_links_loads_and_can_persist_links ... ok
+test acl_grant_lets_second_identity_read_but_not_write ... ok
+test full_file_lifecycle_over_http ... ok
+test share_link_expiring_during_downtime_resolves_expired_after_restart ... ok
+test share_link_survives_restart_with_same_decisions ... ok
+test share_link_create_resolve_revoke_and_password ... ok
+test state_survives_restart_via_snapshot_rebuild ... ok
+test share_link_to_trashed_node_behaves_same_after_restart ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/retention_flow.rs (target/debug/build/il-drive-service/ee6fccd6f832cc8a/out/retention_flow-ee6fccd6f832cc8a)
+
+running 5 tests
+test off_window_disables_age_pruning_but_not_the_count_cap ... ok
+test version_history_does_not_count_against_storage_quota ... ok
+test spec_profiles_are_exposed_as_config_presets ... ok
+test version_inside_window_but_beyond_count_is_pruned ... ok
+test version_inside_count_but_past_window_is_pruned_and_answers_410 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/versioning_flow.rs (target/debug/build/il-drive-service/f9bc286c487869d8/out/versioning_flow-f9bc286c487869d8)
+
+running 9 tests
+test restore_appends_new_version_and_leaves_source_unchanged ... ok
+test old_shape_store_without_version_sections_loads_and_backfills ... ok
+test history_survives_restart_intact ... ok
+test editor_share_link_put_also_appends_a_version ... ok
+test retention_of_one_keeps_only_current_and_writes_still_work ... ok
+test retention_prunes_oldest_and_never_reuses_numbers ... ok
+test three_writes_list_three_versions_and_fetch_old_content ... ok
+test trash_keeps_versions_and_permanent_delete_removes_them ... ok
+test versions_enforce_same_access_control_as_current_content ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running unittests src/lib.rs (target/debug/build/il-fax-service/6bd8d3af8e01d4ec/out/il_fax_service-6bd8d3af8e01d4ec)
+
+running 14 tests
+test tests::cover_page_renders_fields_and_notice ... ok
+test tests::f3_parse_fax_email_address_rejects_non_fax_addresses ... ok
+test tests::f5_tokenize_normalizes_and_dedupes ... ok
+test tests::l105_base64_decode_round_trips_and_rejects_garbage ... ok
+test tests::l105_media_class_is_the_shared_f3_gating_set ... ok
+test tests::f3_parse_fax_email_address_accepts_number_at_fax_domain ... ok
+test tests::l105_intake_labels_pages_supplied_and_hashes_bytes ... ok
+test tests::l105_sha256_matches_fips_and_hand_computed_vectors ... ok
+test tests::l106_landing_destination_prefers_route_then_assignee_then_did ... ok
+test tests::l106_unconfigured_seams_block_landing_and_alert_records ... ok
+test tests::l48_job_is_due_only_when_scheduled_and_reached ... ok
+test tests::l48_retry_backoff_is_pure_bounded_and_exhausts ... ok
+test tests::l48_retryable_classes_and_number_validation ... ok
+test tests::number_record_round_trips_through_carrier_core ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-fax-service/d57e186206d9392a/out/il_fax_service-d57e186206d9392a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-fax-service/0788fc31cc2ed460/out/api_flow-0788fc31cc2ed460)
+
+running 8 tests
+test non_fax_did_rejected ... ok
+test cover_note_shorthand_renders_a_cover_page ... ok
+test mock_adapter_delivery_reaches_delivered_with_cover_page ... ok
+test inbound_record_round_trip ... ok
+test submit_then_status_flow_unconfigured_seam_blocks_never_delivers ... ok
+test retry_legality_delivered_cannot_retry_blocked_can ... ok
+test unknown_did_attestation_refusal ... ok
+test unauthenticated_is_401 ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/f1_documents_flow.rs (target/debug/build/il-fax-service/714a24ffdaa4178b/out/f1_documents_flow-714a24ffdaa4178b)
+
+running 7 tests
+test recorded_sha256_matches_hand_computed_hash_of_the_bytes ... ok
+test merged_job_still_blocks_on_unconfigured_carrier_seam ... ok
+test pdf_image_and_office_classes_are_all_accepted ... ok
+test scheduled_merged_send_releases_as_one_job ... ok
+test unsupported_document_type_is_rejected_typed_and_creates_no_job ... ok
+test two_documents_merge_into_one_job_in_order_with_hashes_and_summed_pages ... ok
+test single_document_send_and_empty_list_fallback_match_the_existing_path ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/f2_f8_flow.rs (target/debug/build/il-fax-service/ccd4a124d7e5c827/out/f2_f8_flow-ccd4a124d7e5c827)
+
+running 9 tests
+test delivered_outbound_emits_exactly_one_delivery_final_alert ... ok
+test inbound_creates_both_landings_with_facts_and_blocked_seams_by_default ... ok
+test landing_and_alert_routes_require_auth ... ok
+test blocked_sender_inbound_creates_no_landings_and_no_receive_alert ... ok
+test landing_and_alert_success_only_via_test_doubles ... ok
+test routed_inbound_lands_to_routing_target_and_receive_alert_names_it ... ok
+test terminal_non_retryable_failure_emits_one_delivery_final_alert ... ok
+test terminal_partial_failure_emits_one_alert_carrying_page_facts ... ok
+test non_final_transitions_emit_no_alert_and_retry_then_deliver_emits_exactly_one ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/f3_f5_flow.rs (target/debug/build/il-fax-service/21f50a644fffeb3a/out/f3_f5_flow-21f50a644fffeb3a)
+
+running 13 tests
+test f3_email_to_fax_body_only_mail_is_one_text_page_and_seam_blocks_honestly ... ok
+test f3_email_to_fax_attachments_become_body_and_reach_delivered_via_mock_carrier ... ok
+test f3_email_to_fax_rejects_bad_address_unsupported_attachment_and_empty_mail ... ok
+test f3_fax_to_email_refuses_outbound_jobs ... ok
+test f3_fax_to_email_emailed_only_when_mail_test_double_confirms ... ok
+test f3_fax_to_email_blocked_on_mail_config_by_default_and_identifies_sender ... ok
+test f3_f5_routes_require_auth ... ok
+test f5_archive_ocr_test_double_indexes_its_text_and_names_the_engine ... ok
+test f5_archive_duplicate_is_409_and_attachment_text_is_supplied_text ... ok
+test f5_archive_without_ocr_seam_is_metadata_only_and_never_content_searchable ... ok
+test f5_export_original_returns_held_text_and_pdf_export_stops_at_object_store_seam ... ok
+test f5_archive_supplied_text_searchable_by_content_number_contact_and_date ... ok
+test f5_retention_purge_removes_only_expired_entries ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/fax_depth_flow.rs (target/debug/build/il-fax-service/f3dec99dfa935832/out/fax_depth_flow-f3dec99dfa935832)
+
+running 10 tests
+test batch_send_creates_one_job_per_recipient_with_shared_batch_id ... ok
+test batch_bad_number_fails_only_that_job ... ok
+test blocked_sender_is_recorded_blocked_never_routed ... ok
+test audit_log_records_access_and_cannot_be_mutated ... ok
+test inbound_routing_resolves_per_number_rules ... ok
+test non_retryable_failure_is_terminal_immediately ... ok
+test retry_backoff_schedule_is_pure_and_bounded ... ok
+test partial_transmission_is_failure_with_resume_path ... ok
+test resume_continuation_references_original_and_remaining_pages ... ok
+test scheduled_job_releases_only_when_due ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/debug/build/il-identity/45291a0e4bbb52b6/out/il_identity-45291a0e4bbb52b6)
+
+running 6 tests
+test tests::identity_record_defaults ... ok
+test tests::totp_verification_window ... ok
+test tests::visionary_quotas_match_the_audited_tier ... ok
+test tests::unlock_wrong_password_fails ... ok
+test tests::mismatched_enrollments_are_detected ... ok
+test tests::suite_enrollment_shares_one_account_key ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.96s
+
+     Running unittests src/lib.rs (target/debug/build/il-iso20022/4f7663b6abc74de4/out/il_iso20022-4f7663b6abc74de4)
+
+running 8 tests
+test tests::crypto_asset_iso_mapping_refused_typed ... ok
+test tests::iban_mod97_valid_and_invalid ... ok
+test tests::pacs002_status_round_trip_and_reject_reason ... ok
+test tests::amount_scale_conversion_exact ... ok
+test tests::pacs008_xml_round_trip ... ok
+test tests::statement_entry_model_round_trip ... ok
+test tests::wallet_fiat_transfer_maps_to_canonical ... ok
+test tests::xml_parser_rejects_unexpected_structure ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-mail-core/7dddab65c52e651e/out/il_mail_core-7dddab65c52e651e)
+
+running 12 tests
+test tests::draft_send_state_machine_legality ... ok
+test tests::etag_stable_and_changes_on_edit ... ok
+test tests::labels_many_to_many ... ok
+test tests::folder_system_immutable_and_custom_move ... ok
+test tests::mime_malformed_typed_error ... ok
+test tests::mime_encoded_word_subject ... ok
+test tests::mime_round_trip_attachment_base64 ... ok
+test tests::mime_round_trip_plain_and_html ... ok
+test tests::size_accounting_sums ... ok
+test tests::search_terms_and_filters ... ok
+test tests::threading_subject_fallback ... ok
+test tests::threading_by_references_chain ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-mail-jobs/eef0c62a9514d450/out/il_mail_jobs-eef0c62a9514d450)
+
+running 5 tests
+test tests::backoff_schedule_is_documented_values ... ok
+test tests::tick_fails_job_when_message_no_longer_queued ... ok
+test tests::tick_respects_backoff_for_ready_jobs ... ok
+test tests::not_wired_transport_is_typed ... ok
+test tests::tick_fires_only_when_due_and_still_queued ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-mail-jobs/4b7973be347df3e3/out/il_mail_jobs-4b7973be347df3e3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-mail-jobs/c3195f8e5469889c/out/api_flow-c3195f8e5469889c)
+
+running 11 tests
+test cancel_after_dispatch_is_409 ... ok
+test cancel_pending_job_recalls_message_to_drafts ... ok
+test cross_account_isolation_is_404 ... ok
+test notwired_tick_makes_job_ready_and_message_stays_queued ... ok
+test ok_transport_dispatches_and_message_is_sent_with_receipt ... ok
+test failing_transport_backs_off_and_fails_at_cap ... ok
+test schedule_requires_a_queued_message ... ok
+test unauthenticated_is_401_and_health_is_public ... ok
+test state_survives_restart_via_json_store ... ok
+test undo_within_window_recalls_and_after_window_is_409 ... ok
+test snooze_moves_message_and_tick_returns_it ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/build/il-mail-portal/ffdc2f9fad3229de/out/il_mail_portal-ffdc2f9fad3229de)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-mail-portal/53980d4d3ee6eae5/out/il_mail_portal-53980d4d3ee6eae5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-mail-portal/95df9882b0444af0/out/api_flow-95df9882b0444af0)
+
+running 10 tests
+test label_and_flag_round_trip ... ok
+test folder_list_with_unread_counts_and_folder_paging ... ok
+test draft_create_update_queue_and_validation ... ok
+test cross_account_isolation_is_404 ... ok
+test message_read_with_etag_and_304 ... ok
+test state_survives_restart_via_json_store ... ok
+test move_to_trash_and_permanent_delete ... ok
+test search_filters_unread_attachment_and_term ... ok
+test unauthenticated_is_401_and_health_is_public ... ok
+test thread_view_groups_three_message_chain ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/build/il-meet-core/7caeeb0622b3e923/out/il_meet_core-7caeeb0622b3e923)
+
+running 26 tests
+test tests::active_meetings_free_one_allowed_second_rejected_after_end_succeeds ... ok
+test tests::lifecycle_admit_before_request_is_typed_error ... ok
+test tests::active_meetings_two_active_tiers_allow_two_reject_third ... ok
+test tests::calendar_sync_state_defaults_to_not_wired ... ok
+test tests::lifecycle_denied_cannot_re_request ... ok
+test tests::lifecycle_host_bypasses_waiting_room ... ok
+test tests::lifecycle_no_waiting_room_admits_directly ... ok
+test tests::limiters_are_isolated_per_organizer ... ok
+test tests::meeting_recurrence_windows_and_partial_state_name ... ok
+test tests::meeting_start_end_illegal_transitions_are_typed ... ok
+test tests::lifecycle_waiting_room_flow ... ok
+test tests::meeting_validation_and_duration ... ok
+test tests::links_per_day_free_fifth_succeeds_sixth_rejected_new_day_resets ... ok
+test tests::password_is_hashed_and_verified ... ok
+test tests::plan_caps_presets_match_spec ... ok
+test tests::links_per_day_unlimited_tiers_never_reject ... ok
+test tests::recurrence_cap_rejects_over_max_and_admits_exactly_max ... ok
+test tests::premium_caps_follow_top_tier_except_participants ... ok
+test tests::recording_record_round_trip_and_gates ... ok
+test tests::recurrence_daily_count_occurrences_are_exact ... ok
+test tests::recurrence_invalid_rules_are_rejected_typed ... ok
+test tests::recurrence_until_end_condition_is_inclusive_of_the_last_start ... ok
+test tests::recurrence_weekly_interval_and_count_are_exact ... ok
+test tests::recurrence_rrule_string_matches_the_calendar_canonical_form ... ok
+test tests::room_defaults ... ok
+test tests::token_issue_validate_expire_revoke ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-meet-service/223d16fb6620949f/out/il_meet_service-223d16fb6620949f)
+
+running 6 tests
+test tests::pre_l111_meeting_records_load_as_one_off_with_no_occurrence_counts ... ok
+test tests::pre_l109_meeting_records_load_with_not_wired_calendar_state ... ok
+test tests::meeting_json_never_exposes_password_hash ... ok
+test tests::calendar_seam_typed_outcomes_and_link_form ... ok
+test tests::role_and_mode_parsing ... ok
+test tests::with_caps_configures_non_default_tier ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-meet-service/75a447e933c9f571/out/il_meet_service-75a447e933c9f571)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-meet-service/38f558040ebdcc40/out/api_flow-38f558040ebdcc40)
+
+running 15 tests
+test denied_participant_cannot_rejoin_with_same_token ... ok
+test admit_before_request_is_typed_error ... ok
+test free_plan_active_limit_over_http ... ok
+test lock_blocks_guests_but_not_host ... ok
+test free_plan_link_limit_over_http ... ok
+test room_defaults_flow_into_meeting ... ok
+test meeting_crud_patch_and_delete ... ok
+test recording_record_round_trip ... ok
+test tenant_isolation_is_404 ... ok
+test password_meeting_wrong_password_refused_and_hash_never_stored ... ok
+test unauthenticated_requests_get_401 ... ok
+test two_active_tier_over_http_and_organizer_isolation ... ok
+test unlimited_plan_links_over_http ... ok
+test waiting_room_flow_and_host_bypass ... ok
+test token_expiry_and_wrong_meeting_rejected ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+
+     Running tests/attachment_guard.rs (target/debug/build/il-meet-service/b314e2c219ea72b6/out/attachment_guard-b314e2c219ea72b6)
+
+running 1 test
+test meeting_event_keeps_client_added_attachments_and_meet_flows_are_unaffected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/calendar_flow.rs (target/debug/build/il-meet-service/2e3444cb073f5644/out/calendar_flow-2e3444cb073f5644)
+
+running 8 tests
+test calendar_unreachable_records_typed_failure_and_meeting_stands ... ok
+test calendar_malformed_response_records_typed_failure_and_meeting_stands ... ok
+test calendar_rejection_records_typed_failure_and_meeting_stands ... ok
+test calendar_delete_failure_never_blocks_meeting_deletion ... ok
+test unconfigured_seam_records_not_wired_and_attempts_no_http ... ok
+test deleting_a_synced_meeting_deletes_its_calendar_event ... ok
+test scheduling_a_meeting_creates_one_calendar_event_carrying_the_join_link ... ok
+test real_calendar_service_end_to_end ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/reschedule_flow.rs (target/debug/build/il-meet-service/4a343570ef6d4c6b/out/reschedule_flow-4a343570ef6d4c6b)
+
+running 9 tests
+test real_calendar_service_reschedule_end_to_end ... ok
+test reschedule_of_a_not_wired_meeting_makes_no_call_and_keeps_its_state ... ok
+test duration_cap_violating_reschedule_is_rejected_with_no_calendar_call ... ok
+test calendar_update_rejection_records_typed_failure_and_the_meeting_stands ... ok
+test reschedule_past_the_token_ttl_reissues_the_link_and_revokes_the_old_token ... ok
+test calendar_unreachable_at_reschedule_records_typed_failure_and_the_meeting_stands ... ok
+test rescheduling_a_synced_meeting_updates_its_event_once_with_the_same_join_link ... ok
+test synced_meeting_patched_while_the_seam_is_unwired_keeps_its_event_id_and_marks_not_wired ... ok
+test update_without_a_mirrored_change_makes_no_calendar_call ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/series_flow.rs (target/debug/build/il-meet-service/feea534be0b64449/out/series_flow-feea534be0b64449)
+
+running 14 tests
+test non_series_meetings_send_no_rrule_and_record_no_occurrence_counts ... ok
+test deleting_a_series_meeting_deletes_its_one_recurring_event ... ok
+test invalid_recurrence_inputs_are_typed_400s_and_create_nothing ... ok
+test daily_series_with_until_mirrors_with_rrule_until_and_exact_count ... ok
+test partial_mirroring_when_the_calendar_drops_the_recurrence ... ok
+test rescheduling_a_series_beyond_its_until_is_rejected_before_any_call ... ok
+test rescheduling_a_partial_series_repairs_it_to_synced ... ok
+test rescheduling_a_series_past_the_token_ttl_reissues_the_one_series_link ... ok
+test rescheduling_a_series_resyncs_the_recurring_event_with_the_same_link ... ok
+test real_calendar_service_series_end_to_end ... ok
+test series_creation_failure_records_failed_with_zero_mirrored ... ok
+test series_meeting_without_a_seam_records_not_wired_and_keeps_its_rule ... ok
+test series_delete_failure_is_recorded_and_never_blocks_the_deletion ... ok
+test weekly_series_mirrors_as_one_recurring_event_with_one_link ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/build/il-messaging-service/a7ec13fcd0aa5869/out/il_messaging_service-a7ec13fcd0aa5869)
+
+running 13 tests
+test tests::cm12_keyword_match_classes ... ok
+test tests::cm12_office_hours_boundaries ... ok
+test tests::cm12_render_substitutes_and_rejects_missing ... ok
+test tests::cm12_cooldown_gate ... ok
+test tests::cm12_evaluate_priority_after_hours_and_outbound ... ok
+test tests::cm12_scheduled_due_pure ... ok
+test tests::cm14_custom_status_expires_at_clear_at ... ok
+test tests::cm14_manual_status_and_staleness ... ok
+test tests::cm14_effective_presence_precedence ... ok
+test tests::number_record_round_trips_through_carrier_core ... ok
+test tests::cm15_inbox_transition_table ... ok
+test tests::segments_estimate ... ok
+test tests::conversation_id_is_deterministic_and_tenant_separated ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/build/il-messaging-service/8f53b26060b968e4/out/il_messaging_service-8f53b26060b968e4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-messaging-service/b73c6cfd177dbffd/out/api_flow-b73c6cfd177dbffd)
+
+running 8 tests
+test conversation_tenant_isolation_is_404 ... ok
+test mms_media_refs_are_opaque_and_typed_mms ... ok
+test channel_flow_team_messaging_slice ... ok
+test inbound_records_and_threads_into_the_right_conversation ... ok
+test send_happy_path_via_mock_reaches_delivered ... ok
+test unconfigured_seam_blocks_never_delivers ... ok
+test unknown_and_foreign_did_rejected_typed ... ok
+test unauthenticated_is_401 ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cm12_flow.rs (target/debug/build/il-messaging-service/8b596350b8081a3b/out/cm12_flow-8b596350b8081a3b)
+
+running 7 tests
+test auto_reply_never_fires_on_outbound ... ok
+test after_hours_rule_fires_only_outside_office_hours ... ok
+test auto_reply_cooldown_prevents_ping_pong ... ok
+test auto_reply_keyword_match_classes_and_priority ... ok
+test automation_tenant_isolation_and_auth ... ok
+test template_render_substitutes_and_rejects_missing_variables ... ok
+test scheduled_send_releases_only_when_due_through_seam ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/cm14_cm15_flow.rs (target/debug/build/il-messaging-service/83ff3e0830c1a4b1/out/cm14_cm15_flow-83ff3e0830c1a4b1)
+
+running 8 tests
+test cm14_stale_signal_is_ignored_never_available ... ok
+test cm14_manual_status_and_custom_status_message_with_expiry ... ok
+test cm14_phone_on_call_wins_and_calendar_free_is_available ... ok
+test cm14_presence_validation_tenant_isolation_and_auth ... ok
+test cm15_inbox_reply_uses_the_existing_carrier_seam ... ok
+test cm15_inbox_assignment_workflow_end_to_end ... ok
+test cm15_personal_number_cannot_become_shared_inbox ... ok
+test cm15_membership_tenant_and_transition_guards ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (target/debug/build/il-mobile-ffi/5636354eff937831/out/il_mobile_ffi-5636354eff937831)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-org-service/fe291adcba7ad5a9/out/il_org_service-fe291adcba7ad5a9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-org-service/0c556805049ddf19/out/il_org_service-0c556805049ddf19)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-org-service/fea2dd34072471c9/out/api_flow-fea2dd34072471c9)
+
+running 13 tests
+test domain_double_proves_verified ... ok
+test audit_records_every_mutation_in_order ... ok
+test invite_accept_and_role_flows ... ok
+test group_membership_resolution ... ok
+test non_member_404_and_member_not_admin_403 ... ok
+test org_create_and_domain_token_flow_not_wired ... ok
+test quota_privacy_and_toggle_records ... ok
+test provisioning_mapping_and_admin_action_records ... ok
+test owner_transfer_and_last_owner_protection ... ok
+test policy_evaluate_allow_and_deny ... ok
+test state_survives_restart_via_json_store ... ok
+test unauthenticated_is_401_and_health_is_public ... ok
+test sso_config_shape_validation ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/lib.rs (target/debug/build/il-pass-core/d8f809d0f02b5f4b/out/il_pass_core-d8f809d0f02b5f4b)
+
+running 23 tests
+test import::tests::expiration_formats_parse ... ok
+test import::tests::malformed_json_is_an_error_not_a_panic ... ok
+test lock::tests::biometric_path_refuses_missing_or_malformed_proof ... ok
+test lock::tests::biometric_shell_verifier_rejection_is_honored ... ok
+test import::tests::report_counts_reconcile ... ok
+test import::tests::encrypted_export_is_a_typed_error ... ok
+test import::tests::fixture_imports_and_decrypts_with_matching_fields ... ok
+test lock::tests::lockout_after_cap_is_sticky_until_reset ... ok
+test lock::tests::success_clears_failures_and_grants_for_timeout ... ok
+test lock::tests::per_app_policy_and_guards_are_independent ... ok
+test passkey::tests::sign_count_must_strictly_increase ... ok
+test passkey::tests::passkey_round_trips_through_encrypted_item_path ... ok
+test lock::tests::pin_guard_backoff_schedule_is_exact ... ok
+test tests::generators_produce_varied_output ... ok
+test tests::health_report_all_clean_vault_scores_zero ... ok
+test tests::health_report_exercises_each_rule ... ok
+test passkey::tests::wrong_vault_key_cannot_open_passkey_item ... ok
+test tests::totp_rfc6238_vectors ... ok
+test tests::enroll_unlock_round_trip ... ok
+test tests::other_account_cannot_open_vault ... ok
+test tests::vault_item_end_to_end ... ok
+test tests::unlock_wrong_password_fails ... ok
+test lock::tests::verifier_accepts_correct_and_rejects_wrong_secret ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.10s
+
+     Running unittests src/lib.rs (target/debug/build/il-pass-service/50e3842ea2c3e3d1/out/il_pass_service-50e3842ea2c3e3d1)
+
+running 3 tests
+test emergency_tests::deny_kills_the_request_permanently ... ok
+test emergency_tests::approve_is_immediate_and_revoke_kills_mid_grant ... ok
+test emergency_tests::wait_period_activation_with_explicit_time ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-pass-service/a7b80cda6ec75ebf/out/il_pass_service-a7b80cda6ec75ebf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/alias_flow.rs (target/debug/build/il-pass-service/7759d0919994aa21/out/alias_flow-7759d0919994aa21)
+
+running 6 tests
+test alias_service_rules_are_propagated_not_reimplemented ... ok
+test alias_created_through_pass_is_bound_and_delegated ... ok
+test pass_native_session_is_not_an_alias_service_credential ... ok
+test unbind_is_pass_side_only_and_revoke_tombstones_in_alias_service ... ok
+test listing_is_user_scoped_and_auth_required ... ok
+test unconfigured_alias_service_refuses_honestly ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.39s
+
+     Running tests/api_flow.rs (target/debug/build/il-pass-service/f44d2107bb0c5918/out/api_flow-f44d2107bb0c5918)
+
+running 2 tests
+test proton_import_over_http ... ok
+test full_vault_flow_over_http ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.37s
+
+     Running tests/emergency_flow.rs (target/debug/build/il-pass-service/e87b161073dfe09f/out/emergency_flow-e87b161073dfe09f)
+
+running 2 tests
+test deny_is_permanent_and_zero_wait_takeover_reads_items ... ok
+test emergency_full_lifecycle ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.90s
+
+     Running tests/share_flow.rs (target/debug/build/il-pass-service/dfde48a3a7f0a0fd/out/share_flow-dfde48a3a7f0a0fd)
+
+running 2 tests
+test expired_share_is_404 ... ok
+test share_create_fetch_exhaust_and_revoke ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.10s
+
+     Running unittests src/lib.rs (target/debug/build/il-photos-core/0c3e3525cf1dd6b1/out/il_photos_core-0c3e3525cf1dd6b1)
+
+running 8 tests
+test tests::album_cover_must_be_member ... ok
+test tests::duplicate_blob_conflict ... ok
+test tests::photo_removal_cascades_from_albums ... ok
+test tests::meta_validation_rejects_bad_mime_and_dims ... ok
+test tests::reorder_bounds_checked ... ok
+test tests::search_case_insensitive ... ok
+test tests::smart_rules_all_any_modes ... ok
+test tests::timeline_buckets_with_fallback ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-photos-service/f18d0e478fa2744b/out/il_photos_service-f18d0e478fa2744b)
+
+running 2 tests
+test tests::month_key_buckets_known_timestamps ... ok
+test tests::image_mime_shape_validation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-photos-service/11e409d756a2cbbf/out/il_photos_service-11e409d756a2cbbf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-photos-service/bb407d2b58d2b570/out/api_flow-bb407d2b58d2b570)
+
+running 8 tests
+test delete_album_keeps_photos ... ok
+test favorite_archive_filters ... ok
+test album_share_viewer_readonly_and_isolation ... ok
+test filename_search_case_insensitive ... ok
+test album_add_remove_reorder ... ok
+test photo_crud_isolation ... ok
+test timeline_month_bucketing ... ok
+test unauthenticated_401 ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/rewire_core.rs (target/debug/build/il-photos-service/b6dd000897ab797c/out/rewire_core-b6dd000897ab797c)
+
+running 5 tests
+test positive_dimensions_adopted_on_create_and_patch ... ok
+test duplicate_blob_ids_still_allowed ... ok
+test pre_rewire_store_format_loads_without_migration ... ok
+test album_remove_nonmember_stays_idempotent_200 ... ok
+test cover_member_rule_split_create_vs_patch ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-platform/553e71c35fe68ff2/out/il_platform-553e71c35fe68ff2)
+
+running 9 tests
+test modules::tests::both_surfaces_host_the_suite ... ok
+test modules::tests::every_module_is_on_at_least_one_surface_and_ids_are_unique ... ok
+test modules::tests::registry_covers_the_whole_suite ... ok
+test tests::config_defaults_and_env_prefix ... ok
+test tests::constant_time_compare ... ok
+test tests::health_payload_shape_is_uniform ... ok
+test modules::tests::surface_differences_are_always_named ... ok
+test tests::json_store_round_trip_and_persistence ... ok
+test tests::session_tokens_are_unique_and_hash_stable ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/port_registry.rs (target/debug/build/il-platform/5095c8e1920c57a4/out/port_registry-5095c8e1920c57a4)
+
+running 4 tests
+test registry_parser_reads_table_rows ... ok
+test extraction_reads_a_default_and_rejects_header_code_disagreement ... ok
+test uniqueness_check_rejects_a_synthetic_duplicate ... ok
+test server_default_ports_are_unique_and_registered ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-receptionist-service/40171e8504abbaa3/out/il_receptionist_service-40171e8504abbaa3)
+
+running 13 tests
+test tests::hours_fixed_offset_shifts_the_local_day ... ok
+test tests::civil_date_matches_known_days ... ok
+test tests::hours_open_inside_weekday_window_closed_outside_and_weekends ... ok
+test tests::hours_holiday_override_closes_an_open_day ... ok
+test tests::number_record_round_trips_through_carrier_core ... ok
+test tests::queue_empty_selects_nothing ... ok
+test tests::queue_longest_idle_picks_never_rung_then_least_recent ... ok
+test tests::queue_round_robin_walks_members_in_order_and_wraps ... ok
+test tests::queue_ring_all_returns_everyone_and_keeps_state ... ok
+test tests::validation_accepts_a_terminating_tree ... ok
+test tests::validation_rejects_dangling_submenu ... ok
+test tests::validation_rejects_non_terminating_cycle ... ok
+test tests::validation_rejects_unreachable_menu ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-receptionist-service/c1bc0b307b1e0ad1/out/il_receptionist_service-c1bc0b307b1e0ad1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-receptionist-service/5f6ac452a4241a57/out/api_flow-5f6ac452a4241a57)
+
+running 10 tests
+test crud_round_trip_for_queues_and_schedules ... ok
+test invalid_digits_exhaust_retries_then_fallback_runs ... ok
+test full_session_walk_greeting_submenu_route_with_carrier_decision ... ok
+test closed_hours_schedule_runs_fallback_at_session_open ... ok
+test menu_validation_rejects_dangling_submenu_and_unreachable_menu ... ok
+test timeout_follows_the_menu_timeout_action ... ok
+test queue_route_uses_round_robin_across_sessions ... ok
+test voicemail_record_list_and_mark_read ... ok
+test tenant_isolation_is_404 ... ok
+test unauthenticated_is_401 ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/build/il-sheets-core/f100479de2e0d7ed/out/il_sheets_core-f100479de2e0d7ed)
+
+running 33 tests
+test tests::a1_ref_parse_format_round_trip ... ok
+test tests::adjust_formula_ranges_cross_sheet_and_literals ... ok
+test tests::adjust_formula_off_grid_becomes_ref_error ... ok
+test tests::adjust_formula_anchor_combinations ... ok
+test tests::arithmetic_precedence_and_parens ... ok
+test tests::concat_and_comparison ... ok
+test tests::csv_round_trip_values ... ok
+test tests::cycle_detection_marks_cycle_and_dependents ... ok
+test tests::copy_overwrites_verbatim_values_and_empty_clears_target_only ... ok
+test tests::cross_sheet_reference ... ok
+test tests::display_value_renders_a_stored_cell_format ... ok
+test tests::fill_and_copy_create_cycles_detected_like_hand_entered ... ok
+test tests::fill_range_adjusts_each_row_and_recalcs_dependents ... ok
+test tests::error_propagation_div_zero_and_value ... ok
+test tests::if_and_or_not_logic ... ok
+test tests::number_format_stored_not_rendered ... ok
+test tests::incremental_recalc_reports_changed_set ... ok
+test tests::render_currency_literals_come_from_the_format ... ok
+test tests::range_sum_avg_min_max_count ... ok
+test tests::render_fixed_decimals_half_away_from_zero ... ok
+test tests::render_general_and_plain_integer ... ok
+test tests::render_non_finite_numbers_use_the_general_form ... ok
+test tests::render_non_numbers_ignore_the_format ... ok
+test tests::render_optional_fraction_digits_trim ... ok
+test tests::render_percent_scales_by_100 ... ok
+test tests::render_thousands_grouping ... ok
+test tests::unsupported_function_typed_error ... ok
+test tests::render_unsupported_format_is_an_honest_fallback ... ok
+test tests::xlsx_empty_workbook_is_a_valid_minimum_package ... ok
+test tests::xlsx_general_format_maps_to_builtin_zero_without_numfmt ... ok
+test tests::xlsx_sheet_name_sanitization_and_collision_suffixes ... ok
+test tests::xlsx_parts_and_cell_mapping ... ok
+test tests::xlsx_export_is_byte_deterministic ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-sheets-service/464b8b9cc6be65a6/out/il_sheets_service-464b8b9cc6be65a6)
+
+running 3 tests
+test tests::base64_encode_known_vectors ... ok
+test tests::share_role_parse_is_exact ... ok
+test tests::input_classification_is_core_cells_only ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-sheets-service/45ba0454021d2fc5/out/il_sheets_service-45ba0454021d2fc5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-sheets-service/88eb5c30d1b4c846/out/api_flow-88eb5c30d1b4c846)
+
+running 8 tests
+test cycle_surfaces_verbatim ... ok
+test csv_export_matches_computed_values ... ok
+test range_read_returns_computed_block ... ok
+test create_get_list_isolation ... ok
+test unsupported_function_surfaces_name_error_verbatim ... ok
+test set_formula_computes_via_core ... ok
+test viewer_cannot_edit ... ok
+test unauthenticated_401 ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/x7_flow.rs (target/debug/build/il-sheets-service/1b7c8ea08e30d205/out/x7_flow-1b7c8ea08e30d205)
+
+running 2 tests
+test xlsx_export_acl_matches_csv_export ... ok
+test xlsx_export_envelope_decodes_to_core_bytes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-sync-core/101e456c9bc995cc/out/il_sync_core-101e456c9bc995cc)
+
+running 9 tests
+test tests::concurrent_content_update_keeps_both_with_derived_copy_id ... ok
+test tests::delete_vs_edit_is_manual_conflict ... ok
+test tests::conflict_records_are_data_not_dropped ... ok
+test tests::concurrent_rename_conflict_lww_deterministic ... ok
+test tests::journal_append_monotonic_and_ingest_rejects_gaps ... ok
+test tests::placeholder_state_machine_legal_and_illegal_transitions ... ok
+test tests::pinned_cannot_be_evicted ... ok
+test tests::delta_computation_exact_for_overlap_cases ... ok
+test tests::vector_compare_happens_before_and_concurrent ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-telephony-service/9e141eff5501dfef/out/il_telephony_service-9e141eff5501dfef)
+
+running 90 tests
+test tests::cm10_lamp_derivation_from_call_states ... ok
+test tests::cm10_intercom_dispositions_are_typed_from_reported_state ... ok
+test tests::cm10_lamp_derivation_uses_reported_state_when_no_calls ... ok
+test tests::cm10_page_fanout_records_per_member_states ... ok
+test tests::cm21_view_counts_only_stored_reported_flags_of_current_revision ... ok
+test tests::cm21_vocabularies_are_closed_and_validation_is_typed ... ok
+test tests::cm21_awaiting_record_never_self_completes_and_seam_is_honest ... ok
+test tests::cm21_ingest_decision_realtime_appends_postcall_single_shot ... ok
+test tests::cm24_assignment_views_are_pure ... ok
+test tests::cm23_validation_and_closed_vocabularies ... ok
+test tests::cm23_cutover_status_is_requested_until_carrier_confirms ... ok
+test tests::cm23_transition_machine_and_loa_gate_are_pure ... ok
+test tests::cm24_site_hours_are_pure_and_holiday_aware ... ok
+test tests::cm25_call_flows_point_at_receptionist_for_attendants ... ok
+test tests::cm25_console_mode_default_is_multi_admin_posture_only ... ok
+test tests::cm24_validation_and_closed_kind_vocabulary ... ok
+test tests::cm25_effective_features_precedence ... ok
+test tests::cm25_feature_vocabulary_is_closed_and_normalizes ... ok
+test tests::cm25_console_users_and_devices_aggregate_existing_stores ... ok
+test tests::cm26_cdr_only_for_ended_calls_and_duration_from_own_timestamps ... ok
+test tests::cm26_answer_rate_definition_and_empty_set ... ok
+test tests::cm26_missed_analysis_groups_and_retains_callers ... ok
+test tests::cm26_qos_aggregates_only_reported_samples ... ok
+test tests::cm26_volume_buckets_by_hour_and_day ... ok
+test tests::cm27_device_alert_derivation_and_ack_are_pure ... ok
+test tests::cm26_queue_performance_waits_from_dequeued_entries_only ... ok
+test tests::cm26_report_schedule_validation ... ok
+test tests::cm27_l113_same_second_flap_yields_two_distinct_candidates ... ok
+test tests::cm27_monitor_policy_gate_is_pure ... ok
+test tests::cm27_wallboard_derivation_is_pure ... ok
+test tests::cm28_apply_transition_records_evidence_and_listing_flag ... ok
+test tests::cm28_q37_transition_rule_pins_the_gate ... ok
+test tests::cm28_credential_json_never_carries_the_reference ... ok
+test tests::cm28_vocabularies_and_validation ... ok
+test tests::cm28_webhook_candidates_derive_only_from_stored_state ... ok
+test tests::cm29_changed_fields_derivation ... ok
+test tests::cm29_retention_evaluation_is_pure_and_bounded ... ok
+test tests::cm30_address_validation_rejects_incomplete_and_bad_postal ... ok
+test tests::cm29_retention_data_class_vocabulary ... ok
+test tests::cm30_dispatchable_address_and_staleness_prompt ... ok
+test tests::cm29_transport_mode_vocabulary ... ok
+test tests::cm30_l129_migration_accounts_for_every_legacy_record ... ok
+test tests::cm30_l129_dispatchable_resolution_did_wins_then_assigned_user_fallback ... ok
+test tests::cm30_l97_emergency_view_registered_and_unregistered ... ok
+test tests::cm30_l129_unified_store_supersedes_did_records_only ... ok
+test tests::cm30_l97_prompt_derivation_dedupes_unresolved ... ok
+test tests::cm30_l97_prompt_on_context_and_site_change ... ok
+test tests::cm30_l97_verification_state_is_closed_recorded_vocabulary ... ok
+test tests::cm30_l97_prompt_transition_lifecycle ... ok
+test tests::cm30_l97_prompt_for_unregistered_subject_only ... ok
+test tests::cm3_caller_match_exact_prefix_and_list ... ok
+test tests::cm30_registration_keeps_exactly_one_current_per_did ... ok
+test tests::cm3_holiday_override_closes_an_open_day ... ok
+test tests::cm3_sequential_follow_me_offsets_each_leg_by_the_timeout ... ok
+test tests::cm3_simultaneous_rings_all_legs_at_offset_zero ... ok
+test tests::cm3_time_windows_gate_the_rule_match ... ok
+test tests::cm3_validation_rejects_bad_rules ... ok
+test tests::cm3_forward_voicemail_and_reject_dispositions ... ok
+test tests::cm3_priority_wins_and_disabled_rules_are_skipped ... ok
+test tests::cm4_flip_rejects_same_endpoint_and_non_active_calls ... ok
+test tests::cm4_park_and_retrieve_state_guards ... ok
+test tests::cm4_pickup_group_membership_is_the_gate ... ok
+test tests::cm4_flip_swaps_the_leg_and_the_call_stays_active ... ok
+test tests::cm4_park_slots_are_lowest_free_per_tenant ... ok
+test tests::cm4_pickup_requires_a_ringing_call_and_swaps_the_leg ... ok
+test tests::cm4_park_holds_the_leg_and_retrieve_reattaches_elsewhere ... ok
+test tests::cm5_callback_removes_caller_from_waiting_and_records_number_not_placed ... ok
+test tests::cm5_longest_idle_orders_by_idle_desc_with_member_order_tiebreak ... ok
+test tests::cm5_max_wait_exceeded_overflows_even_with_available_members ... ok
+test tests::cm5_member_without_reported_state_is_not_available ... ok
+test tests::cm5_queue_validation_and_ai_receptionist_overflow ... ok
+test tests::cm5_position_is_one_based_by_enqueue_order_and_estimate_uses_stated_aht ... ok
+test tests::cm5_rotating_plan_starts_at_cursor_and_advances ... ok
+test tests::cm5_simultaneous_plan_rings_all_available_at_offset_zero ... ok
+test tests::cm6_message_json_is_honest_about_the_seam ... ok
+test tests::cm6_mwi_derivation_on_iff_new_messages ... ok
+test tests::cm6_box_and_greeting_validation ... ok
+test tests::cm7_coverage_only_from_reported_numbers ... ok
+test tests::cm6_message_transitions_legal_and_illegal ... ok
+test tests::cm7_failed_transcript_has_no_text ... ok
+test tests::cm7_transcript_never_self_completes_and_transitions_are_typed ... ok
+test tests::cm8_retention_plan_marks_only_expired ... ok
+test tests::cm8_policy_validation_and_resolution ... ok
+test tests::cm8_session_json_never_claims_captured_audio ... ok
+test tests::cm9_lifecycle_evaluator_phases ... ok
+test tests::cm9_pin_hashing_is_salted_and_role_separated ... ok
+test tests::cm9_pin_lockout_trips_at_threshold_and_host_unlock_clears ... ok
+test tests::cm9_validation_and_participant_state_guards ... ok
+test tests::empty_store_engine_is_launch_default ... ok
+test tests::number_record_round_trips_through_carrier_core ... ok
+
+test result: ok. 90 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/build/il-telephony-service/501c00bf5a6fccee/out/il_telephony_service-501c00bf5a6fccee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-telephony-service/909bc92569fb8e05/out/api_flow-909bc92569fb8e05)
+
+running 5 tests
+test route_happy_path_returns_full_decision ... ok
+test attestation_refusal_surfaces_typed ... ok
+test route_fails_over_when_primary_trunk_unhealthy ... ok
+test tenant_isolation_on_list_assign_and_route ... ok
+test unauthenticated_is_401 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cm10_flow.rs (target/debug/build/il-telephony-service/dfb92b8923052eeb/out/cm10_flow-dfb92b8923052eeb)
+
+running 5 tests
+test blf_derivation_uses_reported_state_when_no_calls ... ok
+test blf_lamp_state_derivation_from_call_states ... ok
+test intercom_session_records_are_state_only ... ok
+test paging_and_intercom_tenant_isolation_and_auth ... ok
+test paging_group_fanout_records_per_member_states ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/cm13_cm16_flow.rs (target/debug/build/il-telephony-service/4cd2da8db1e1e590/out/cm13_cm16_flow-4cd2da8db1e1e590)
+
+running 8 tests
+test e911_address_validation_rejects_incomplete ... ok
+test e911_dispatchable_readback_matches_registered_location ... ok
+test e911_registry_one_current_location_per_did_with_history ... ok
+test cm8_cm30_routes_require_auth ... ok
+test recording_access_requires_tenant_and_role ... ok
+test recording_policy_crud_and_tenant_isolation ... ok
+test retention_plan_marks_only_expired ... ok
+test recording_session_never_claims_captured_audio_without_seam ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/cm21_flow.rs (target/debug/build/il-telephony-service/0a96c3b8e931cd8b/out/cm21_flow-0a96c3b8e931cd8b)
+
+running 7 tests
+test ingest_validation_rejects_untyped_flags_and_sourceless_summaries ... ok
+test creation_is_awaiting_analysis_and_never_self_completes ... ok
+test call_record_intelligence_view_counts_stored_reported_flags ... ok
+test realtime_ingests_append_revisions_with_history_and_current ... ok
+test post_call_ingest_is_verbatim_and_flags_are_readable ... ok
+test missing_subject_404_and_tenant_isolation_and_auth ... ok
+test second_post_call_ingest_is_a_typed_conflict_no_supersede ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/cm23_flow.rs (target/debug/build/il-telephony-service/bf9c632d871be568/out/cm23_flow-bf9c632d871be568)
+
+running 8 tests
+test cutover_requested_vs_confirmed_and_no_guarantee_stamp ... ok
+test loa_gate_blocks_submission_without_signed_loa ... ok
+test illegal_transitions_are_typed_409s_and_cancellation_works ... ok
+test happy_path_port_in_via_ingested_events ... ok
+test status_ingest_history_is_verbatim ... ok
+test port_out_lifecycle_is_mirrored ... ok
+test rejection_resubmission_loop_counts_attempts ... ok
+test tenant_isolation_and_auth ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/cm24_flow.rs (target/debug/build/il-telephony-service/60746bff20ad1664/out/cm24_flow-60746bff20ad1664)
+
+running 7 tests
+test site_crud_and_hours_shape ... ok
+test route_lookup_is_a_decision_not_routing ... ok
+test deleting_a_site_never_deletes_resources ... ok
+test tenant_isolation_and_auth ... ok
+test site_scoped_listing_correctness ... ok
+test unassignment_removes_only_the_link ... ok
+test assignment_by_reference_and_typed_errors ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/cm25_flow.rs (target/debug/build/il-telephony-service/11703993e7dd0628/out/cm25_flow-11703993e7dd0628)
+
+running 7 tests
+test console_mutations_append_cm29_audit_records ... ok
+test console_mode_is_posture_only_single_admin ... ok
+test call_flows_name_the_receptionist_pointer_honestly ... ok
+test feature_toggles_crud_and_effective_derivation ... ok
+test feature_toggles_reject_unknown_features_and_stay_tenant_scoped ... ok
+test users_and_devices_read_models_and_tenant_isolation ... ok
+test overview_aggregates_seeded_records_with_honest_seams ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/cm26_flow.rs (target/debug/build/il-telephony-service/2d76f7b5de0158bd/out/cm26_flow-2d76f7b5de0158bd)
+
+running 8 tests
+test cdr_created_only_for_finalized_calls ... ok
+test missed_call_analysis_groups_and_retains_callers ... ok
+test answer_rate_definition_and_empty_set_null ... ok
+test qos_aggregates_only_reported_samples_never_synthesizes ... ok
+test scheduled_report_delivery_is_definition_only_not_delivered ... ok
+test analytics_tenant_isolation_and_auth ... ok
+test queue_performance_from_queue_records ... ok
+test volume_buckets_by_period ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/cm27_flap_flow.rs (target/debug/build/il-telephony-service/40f9b03c8d7b45b3/out/cm27_flap_flow-40f9b03c8d7b45b3)
+
+running 3 tests
+test flap_alerts_acknowledge_independently ... ok
+test flap_materializes_two_alerts_and_rederive_is_idempotent ... ok
+test single_report_one_alert_and_tenant_isolation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cm27_flow.rs (target/debug/build/il-telephony-service/4f1c704442fd860e/out/cm27_flow-4f1c704442fd860e)
+
+running 6 tests
+test policy_gating_disabled_mode_and_supervisor ... ok
+test live_feed_is_a_snapshot_over_tenant_records ... ok
+test monitor_session_lifecycle_and_no_media_claims ... ok
+test tenant_isolation_and_auth ... ok
+test wallboard_derivation_from_seeded_records ... ok
+test device_alert_derivation_and_acknowledgement ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.02s
+
+     Running tests/cm28_flow.rs (target/debug/build/il-telephony-service/1c9404ffab501a51/out/cm28_flow-1c9404ffab501a51)
+
+running 6 tests
+test vocabulary_enforcement ... ok
+test credential_records_never_return_secret_material ... ok
+test tenant_isolation_and_auth ... ok
+test directory_crud_and_q37_gate ... ok
+test widget_configs_require_a_widget_app_and_emit_nothing ... ok
+test webhook_subscriptions_and_event_generation_not_delivered ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/cm29_flow.rs (target/debug/build/il-telephony-service/356d8398e3a544d2/out/cm29_flow-356d8398e3a544d2)
+
+running 13 tests
+test audit_appended_on_voicemail_box_create_update_delete ... ok
+test audit_appended_on_queue_create_update_delete ... ok
+test audit_appended_on_conference_create_update_delete ... ok
+test audit_appended_on_answering_rule_create_update_delete ... ok
+test audit_log_is_immutable_through_the_api ... ok
+test audit_covers_policies_sites_ports_monitoring_integrations ... ok
+test audit_tenant_isolation_and_auth ... ok
+test identity_posture_is_data_naming_the_suite_seam ... ok
+test audit_rejected_mutations_append_nothing_for_new_families ... ok
+test audit_tenant_isolation_for_new_families ... ok
+test transport_posture_never_claims_encryption ... ok
+test audit_sweep_covers_every_crud_endpoint_of_the_three_families ... ok
+test retention_policy_crud_and_dry_run_evaluation ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/cm30_flow.rs (target/debug/build/il-telephony-service/7c6ee0da30bdd69d/out/cm30_flow-7c6ee0da30bdd69d)
+
+running 6 tests
+test emergency_read_model_carries_location_and_not_routed_stamps ... ok
+test unregistered_subject_surfaces_explicit_unregistered_state ... ok
+test service_location_linkage_to_sites_extensions_and_users ... ok
+test service_location_crud_tenant_isolation_and_auth ... ok
+test verification_state_is_recorded_only_and_address_is_validated ... ok
+test prompt_derivation_and_acknowledgement_lifecycle ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/cm30_unified_flow.rs (target/debug/build/il-telephony-service/f16edc334d365c50/out/cm30_unified_flow-f16edc334d365c50)
+
+running 3 tests
+test legacy_store_migrates_into_one_registry_with_full_accounting ... ok
+test dispatchable_resolution_conflict_and_fallback_over_http ... ok
+test unified_write_semantics_repinned_over_http ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cm3_cm4_flow.rs (target/debug/build/il-telephony-service/5f0c06a6ced601af/out/cm3_cm4_flow-5f0c06a6ced601af)
+
+running 5 tests
+test cm3_business_hours_rule_and_invalid_rule_rejection ... ok
+test cm3_cm4_routes_require_auth ... ok
+test cm4_flip_park_retrieve_flow_over_http ... ok
+test cm3_rules_crud_and_answer_plan_follow_me ... ok
+test cm4_pickup_group_flow_over_http ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cm5_flow.rs (target/debug/build/il-telephony-service/36b1a29cc1e3516d/out/cm5_flow-36b1a29cc1e3516d)
+
+running 10 tests
+test overflow_disposition_when_no_members_available ... ok
+test cm5_routes_require_auth ... ok
+test overflow_to_ai_receptionist_and_max_wait_overflow ... ok
+test callback_from_queue_records_request_and_leaves_waiting_list ... ok
+test queue_records_carry_media_seam_not_wired ... ok
+test ring_plan_longest_idle_orders_by_idle_desc ... ok
+test position_computation_by_enqueue_order ... ok
+test queue_crud_and_tenant_isolation ... ok
+test ring_plan_simultaneous_all_available ... ok
+test ring_plan_rotating_advances_cursor ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/cm6_flow.rs (target/debug/build/il-telephony-service/fc1e3d9d0da8b29f/out/cm6_flow-fc1e3d9d0da8b29f)
+
+running 7 tests
+test greetings_are_per_state_records ... ok
+test mwi_derivation_turns_on_and_off ... ok
+test box_crud_and_shared_membership ... ok
+test tenant_isolation_and_auth ... ok
+test visual_voicemail_is_the_service_level_api ... ok
+test deposit_and_state_transitions_with_illegal_typed_error ... ok
+test voicemail_to_email_delivery_record_is_honest ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/cm7_flow.rs (target/debug/build/il-telephony-service/958432d6851ca482/out/cm7_flow-958432d6851ca482)
+
+running 7 tests
+test ingest_stores_verbatim_and_resolves_cm6_transcript_ref ... ok
+test inbox_payload_carries_ingested_text ... ok
+test call_subject_transcripts ... ok
+test failed_state_typed_reasons ... ok
+test request_creates_pending_that_does_not_self_complete ... ok
+test tenant_isolation_and_auth ... ok
+test ingest_validation_and_missing_subjects ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/cm9_flow.rs (target/debug/build/il-telephony-service/39c7ba529f2fd42e/out/cm9_flow-39c7ba529f2fd42e)
+
+running 7 tests
+test conference_records_carry_media_seam_not_wired ... ok
+test host_controls_mute_remove_lock_are_state_only ... ok
+test lifecycle_transitions_legal_and_illegal ... ok
+test locked_conference_refuses_new_joins ... ok
+test conference_crud_and_tenant_isolation ... ok
+test pin_roles_are_separated_and_verified_by_hash ... ok
+test pin_lockout_after_failed_attempts ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (target/debug/build/il-vpn-control/89d30a1121ecc8a8/out/il_vpn_control-89d30a1121ecc8a8)
+
+running 2 tests
+test tests::server_address_is_first_usable ... ok
+test tests::public_views_carry_no_private_key_material ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-vpn-control/ba06ed7dfba3d029/out/il_vpn_control-ba06ed7dfba3d029)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-vpn-control/786604998212e68b/out/api_flow-786604998212e68b)
+
+running 4 tests
+test subnet_exhaustion_is_409 ... ok
+test validation_errors_are_typed ... ok
+test unauthenticated_is_401 ... ok
+test full_flow_redaction_reallocation_and_owner_gating ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/build/il-vpn-core/01beba42596d6eba/out/il_vpn_core-01beba42596d6eba)
+
+running 11 tests
+test tests::cidr_parse_and_membership ... ok
+test tests::allowed_ips_overlap_detected ... ok
+test tests::duplicate_peer_rejected ... ok
+test tests::key_validation_and_preshared ... ok
+test tests::allocate_lowest_free_and_exhaustion ... ok
+test tests::client_config_render_inverts_server ... ok
+test tests::parse_tolerates_comments_and_rejects_garbage ... ok
+test tests::full_tunnel_allowed_ips_render ... ok
+test tests::x25519_rfc7748_section52_vector ... ok
+test tests::keypair_public_derivation ... ok
+test tests::wgquick_round_trip_full_network ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/build/il-wallet-core/5926acf3f193487f/out/il_wallet_core-5926acf3f193487f)
+
+running 76 tests
+test tests::ada_byron_rejected_by_core ... ok
+test tests::ada_bad_checksum_rejected_by_core ... ok
+test tests::ada_testnet_policy_pinned ... ok
+test tests::ada_malformed_rejected ... ok
+test tests::ada_uppercase_policy_pinned ... ok
+test tests::address_validation_per_rail_shapes ... ok
+test tests::ada_reward_class_policy_pinned ... ok
+test tests::ada_valid_mainnet_payment_accepted ... ok
+test tests::algo_bad_checksum_rejected_by_core ... ok
+test tests::algo_malformed_rejected ... ok
+test tests::algo_valid_addresses_accepted ... ok
+test tests::balances_replay_matches_snapshot ... ok
+test tests::btc_bad_checksum_rejected_by_core ... ok
+test tests::btc_bad_program_length_rejected_by_core ... ok
+test tests::btc_bad_version_byte_rejected_by_core ... ok
+test tests::btc_mainnet_only_strictness_pinned ... ok
+test tests::btc_wrong_variant_rejected_by_core ... ok
+test tests::decimal_parse_format_exact_per_asset ... ok
+test tests::deposit_seam_confirm ... ok
+test tests::evm_bad_checksum_rejected_by_core ... ok
+test tests::btc_valid_addresses_still_accepted ... ok
+test tests::circle_addresses_get_full_eip55_validation ... ok
+test tests::evm_checksummed_valid_accepted ... ok
+test tests::evm_malformed_rejected ... ok
+test tests::evm_unchecksummed_policy_pinned ... ok
+test tests::fednow_capability_independence_pinned ... ok
+test tests::fednow_checksum_invalid_rejected_by_core ... ok
+test tests::fednow_prefix_classes_policy_pinned ... ok
+test tests::fednow_malformed_rejected ... ok
+test tests::fednow_valid_pair_accepted ... ok
+test tests::hbar_alias_rejected_by_core ... ok
+test tests::fee_posting_balances ... ok
+test tests::hbar_checksummed_mainnet_accepted ... ok
+test tests::hbar_bad_checksum_rejected_by_core ... ok
+test tests::hbar_mainnet_only_network_policy_pinned ... ok
+test tests::hbar_solidified_form_policy_pinned ... ok
+test tests::hbar_valid_plain_dotted_accepted ... ok
+test tests::hbar_zero_and_leading_zero_rejected ... ok
+test tests::idempotent_transfer_no_double_post ... ok
+test tests::internal_transfer_atomic_and_insufficient_funds ... ok
+test tests::iota_bad_checksum_rejected_by_core ... ok
+test tests::iota_alias_nft_classes_policy_pinned ... ok
+test tests::iota_legacy_tryte_rejected_by_core ... ok
+test tests::iota_malformed_rejected ... ok
+test tests::iota_hex_form_policy_pinned ... ok
+test tests::iota_testnet_policy_pinned ... ok
+test tests::iota_valid_mainnet_bech32_accepted ... ok
+test tests::swift_bic_only_policy_pinned ... ok
+test tests::swift_capability_independence_pinned ... ok
+test tests::journal_unbalanced_rejected ... ok
+test tests::swift_mod97_corrupt_rejected_by_core ... ok
+test tests::swift_malformed_rejected ... ok
+test tests::swift_pair_form_policy_pinned ... ok
+test tests::swift_valid_iban_only_accepted ... ok
+test tests::swift_wrong_country_length_rejected_by_core ... ok
+test tests::withdrawal_seam_blocked_never_confirmed_without_callback ... ok
+test tests::xdc_bad_checksum_rejected_by_core ... ok
+test tests::xdc_evm_form_policy_pinned ... ok
+test tests::xdc_malformed_rejected ... ok
+test tests::xdc_unchecksummed_policy_pinned ... ok
+test tests::xlm_bad_checksum_rejected_by_core ... ok
+test tests::xlm_malformed_rejected ... ok
+test tests::xlm_valid_strkey_accepted ... ok
+test tests::xlm_secret_seed_not_an_account_address ... ok
+test tests::xdc_valid_checksummed_accepted ... ok
+test tests::xmr_integrated_policy_pinned ... ok
+test tests::xmr_bad_checksum_rejected_by_core ... ok
+test tests::xmr_malformed_rejected ... ok
+test tests::xmr_valid_mainnet_standard_accepted ... ok
+test tests::xmr_nonmainnet_policy_pinned ... ok
+test tests::xrp_bad_checksum_rejected_by_core ... ok
+test tests::xrp_malformed_rejected ... ok
+test tests::xmr_subaddress_policy_pinned ... ok
+test tests::xrp_testnet_policy_pinned ... ok
+test tests::xrp_valid_classic_accepted ... ok
+test tests::xrp_xaddress_policy_pinned ... ok
+
+test result: ok. 76 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/build/il-wallet-service/ed801dfdaf0d1866/out/il_wallet_service-ed801dfdaf0d1866)
+
+running 2 tests
+test tests::iso8601_formats_known_timestamps ... ok
+test tests::rebuild_replays_to_same_balances_and_ids ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-wallet-service/fb791045f5f55686/out/il_wallet_service-fb791045f5f55686)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-wallet-service/9d01d33bc29787b6/out/api_flow-9d01d33bc29787b6)
+
+running 8 tests
+test account_open_balances_zero ... ok
+test insufficient_funds_error_carries_funds_moved_no ... ok
+test deposit_two_step_confirm ... ok
+test iso_view_maps_fednow_and_refuses_btc ... ok
+test over_precision_amount_rejected ... ok
+test cross_owner_isolation_404 ... ok
+test transfer_moves_and_idempotent_replay ... ok
+test withdrawal_stops_at_seam_blocked ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (target/debug/build/il-web-client/a8aac51c4ce7623e/out/il_web_client-a8aac51c4ce7623e)
+
+running 9 tests
+test tests::agenda_groups_by_start_day_chronological ... ok
+test tests::attachment_for_file_is_a_pure_field_mapping ... ok
+test tests::iso_week_fixtures_verified_against_system_date ... ok
+test tests::midnight_spanning_occurrence_placed_on_start_day_only ... ok
+test tests::month_grid_complete_weeks_with_marked_borrowed_days ... ok
+test tests::search_match_rule_fields_and_case ... ok
+test tests::shell_navigation_is_the_full_web_suite ... ok
+test tests::minted_blob_refs_are_url_safe_segments_and_unique ... ok
+test tests::week_view_starts_on_monday ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/calendar_attachments_flow.rs (target/debug/build/il-web-client/bf315a85241b6dde/out/calendar_attachments_flow-bf315a85241b6dde)
+
+running 7 tests
+test pick_upload_reference_and_metadata_agree_with_drive_service ... ok
+test open_attachment_returns_exact_bytes_and_content_type ... ok
+test attach_create_read_back_exact_and_attach_file_helper ... ok
+test stale_etag_replace_is_412_and_current_etag_rotates ... ok
+test detach_removes_reference_but_drive_blob_survives ... ok
+test unresolved_reference_is_typed_error_never_fabricated ... ok
+test viewer_replace_attempt_is_service_refusal_not_silent_success ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/calendar_module_flow.rs (target/debug/build/il-web-client/07b2db257463c991/out/calendar_module_flow-07b2db257463c991)
+
+running 3 tests
+test calendar_invisible_to_second_user_is_typed_refusal_not_data ... ok
+test calendar_search_is_range_scoped_and_case_insensitive ... ok
+test calendar_views_agree_with_service_occurrences ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/calendar_render_flow.rs (target/debug/build/il-web-client/5226e244a33c2482/out/calendar_render_flow-5226e244a33c2482)
+
+running 7 tests
+test escape_html_covers_all_five_characters ... ok
+test month_grid_iso_weeks_agree_with_view_model_and_rows_have_seven_columns ... ok
+test navigation_renders_the_registry_escaped_and_deterministic ... ok
+test agenda_snapshot_pin_and_month_fragments ... ok
+test escaping_holds_in_every_view ... ok
+test empty_views_render_named_empty_states ... ok
+test search_results_render_only_the_matched_events ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/pass_module_flow.rs (target/debug/build/il-web-client/0948638b9137d17f/out/pass_module_flow-0948638b9137d17f)
+
+running 1 test
+test web_app_signs_in_once_and_uses_pass_module ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s
+
+     Running tests/pass_module_w2.rs (target/debug/build/il-web-client/f0425b8d4868b244/out/pass_module_w2-f0425b8d4868b244)
+
+running 5 tests
+test import_happy_path_sends_only_ciphertext_bundle ... ok
+test import_encrypted_export_errors_before_any_transport ... ok
+test health_view_matches_core_rules_on_fixture_vault ... ok
+test passkey_add_then_list_shows_item_kind ... ok
+test share_create_open_round_trip_and_wrong_key_fails ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.00s
+
+     Running unittests src/lib.rs (target/debug/build/il-writer-service/cf30857af179608d/out/il_writer_service-cf30857af179608d)
+
+running 9 tests
+test scribe::tests::not_wired_writing_engine_never_produces_output ... ok
+test scribe::tests::language_shape_validation ... ok
+test scribe::tests::server_language_set_is_explicit_and_enforced ... ok
+test tests::legal_and_illegal_transitions ... ok
+test tests::renderers_are_exact ... ok
+test tests::not_wired_engine_never_produces_a_transcript ... ok
+test tests::source_kind_and_language_parse ... ok
+test tests::stats_count_words_segments_and_duration ... ok
+test tests::timestamp_formats_are_exact_per_spec ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/il-writer-service/41431bd9c1dd0277/out/il_writer_service-41431bd9c1dd0277)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api_flow.rs (target/debug/build/il-writer-service/7b0b592e8457faec/out/api_flow-7b0b592e8457faec)
+
+running 9 tests
+test create_validation_is_typed ... ok
+test create_then_run_with_not_wired_blocks_and_transcript_stays_404 ... ok
+test cross_owner_is_404_everywhere ... ok
+test failing_engine_lands_failed_and_failed_is_terminal ... ok
+test delete_cancels_non_terminal_and_record_deletes_completed ... ok
+test run_with_test_double_completes_with_provenance_and_exact_exports ... ok
+test segment_edit_on_uncompleted_job_is_409 ... ok
+test segment_edit_bumps_revision_sets_edited_and_keeps_provenance ... ok
+test unauthenticated_is_401 ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/scribe_flow.rs (target/debug/build/il-writer-service/8bba601df4555809/out/scribe_flow-8bba601df4555809)
+
+running 6 tests
+test local_mode_rejects_non_english ... ok
+test generate_stops_blocked_on_engine_in_production ... ok
+test cross_owner_scribe_request_is_404 ... ok
+test rewrite_ops_complete_only_via_test_double_with_provenance ... ok
+test transcription_surface_unaffected ... ok
+test server_mode_language_set_enforced ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/il-zip/dd9a5ccbe42dca5b/out/il_zip-dd9a5ccbe42dca5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-ada/de7a47ce0a80ede8/out/rail_ada-de7a47ce0a80ede8)
+
+running 7 tests
+test tests::byron_addresses_rejected_as_named_class ... ok
+test tests::bech32_checksum_verified_and_rejects_bad ... ok
+test tests::classify_covers_valid_and_invalid_forms ... ok
+test tests::encode_decode_identity_per_class ... ok
+test tests::reward_and_enterprise_classes_decode ... ok
+test tests::hrp_network_consistency_enforced ... ok
+test tests::shelley_header_classes_and_lengths ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-algo/69f4a74afbccacac/out/rail_algo-69f4a74afbccacac)
+
+running 6 tests
+test tests::algo_address_checksum_verified_and_rejects_bad ... ok
+test tests::algo_address_requires_exactly_36_decoded_bytes ... ok
+test tests::base32_invalid_characters_rejected ... ok
+test tests::classify_covers_valid_and_invalid_forms ... ok
+test tests::sha512_256_known_vector ... ok
+test tests::encode_decode_pubkey_identity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-btc/8ca05917f0da0a8a/out/rail_btc-8ca05917f0da0a8a)
+
+running 8 tests
+test tests::bech32_bip173_valid_vectors_decode ... ok
+test tests::base58check_rejects_bad_checksum_and_version ... ok
+test tests::bech32_bip173_invalid_vectors_rejected ... ok
+test tests::base58check_round_trip_and_checksum_verified ... ok
+test tests::taproot_bech32m_variant_enforced ... ok
+test tests::encode_decode_address_identity ... ok
+test tests::classify_covers_all_kinds_and_networks ... ok
+test tests::segwit_program_length_rules ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-circle/a7bbf59a6129ceb7/out/rail_circle-a7bbf59a6129ceb7)
+
+running 16 tests
+test tests::amounts_decimal_conversion_exact_at_6dp ... ok
+test tests::amounts_zero_and_negative_rejected ... ok
+test tests::amounts_7dp_rejected_never_rounded ... ok
+test tests::cctp_evm_recipient_high_bytes_rejected ... ok
+test tests::cctp_amount_and_sender_rules_enforced ... ok
+test tests::cctp_evm_recipient_left_padded_passes ... ok
+test tests::cctp_noble_destination_is_form_only_and_labelled ... ok
+test tests::cctp_same_domain_refused_distinctly ... ok
+test tests::registry_resolves_every_domain_by_id_and_name ... ok
+test tests::mint_recipient_hex_and_evm_forms ... ok
+test tests::cctp_valid_ethereum_to_base_transfer ... ok
+test tests::same_chain_destination_agrees_with_rail_evm_on_every_input ... ok
+test tests::same_chain_destination_uses_shared_codec ... ok
+test tests::solana_domain_5_is_excluded_and_tested ... ok
+test tests::registry_unknown_domains_are_typed_errors ... ok
+test tests::transfer_record_round_trips ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-evm/018eaed7f5b7ef23/out/rail_evm-018eaed7f5b7ef23)
+
+running 6 tests
+test tests::keccak256_known_vectors ... ok
+test tests::classify_covers_valid_and_invalid_forms ... ok
+test tests::eip55_checksum_mismatch_rejected ... ok
+test tests::lowercase_and_uppercase_unchecksummed_accepted_but_flagged ... ok
+test tests::eip55_official_vectors_all_classes ... ok
+test tests::to_checksum_address_is_canonical_and_idempotent ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-fednow/4f9405ce07ed0609/out/rail_fednow-4f9405ce07ed0609)
+
+running 15 tests
+test tests::access_class_stamp_matches_wallet_core ... ok
+test tests::account_shape_rules ... ok
+test tests::capability_direction_not_enabled ... ok
+test tests::capability_no_partner_is_partner_required_not_available ... ok
+test tests::capability_limit_exceeded_surfaces_exact_limit ... ok
+test tests::capability_two_users_same_wallet_can_differ_q33 ... ok
+test tests::destination_rejects_checksum_valid_shape_but_bad_checksum_routing_that_wallet_core_accepts ... ok
+test tests::destination_classify_agrees_and_disagrees ... ok
+test tests::message_kind_parse_invalid_and_unsupported ... ok
+test tests::message_kind_parse_valid ... ok
+test tests::routing_bad_length_and_non_digit ... ok
+test tests::routing_checksum_corrupt_is_rejected ... ok
+test tests::routing_bad_prefix_class_despite_valid_checksum ... ok
+test tests::routing_valid_each_prefix_class ... ok
+test tests::routing_valid_published_numbers ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-hbar/c46f304cde71786b/out/rail_hbar-c46f304cde71786b)
+
+running 10 tests
+test tests::alias_form_is_named_unsupported_never_misparsed ... ok
+test tests::checksum_suffix_format_enforced ... ok
+test tests::checksum_wrong_ledger_rejected ... ok
+test tests::checksum_form_valid_mainnet_and_round_trip ... ok
+test tests::corrupted_checksum_rejected ... ok
+test tests::plain_dotted_valid_and_round_trip ... ok
+test tests::solidified_form_valid_distinct_class_and_round_trip ... ok
+test tests::malformed_triples_and_leading_zeros_and_zero ... ok
+test tests::encode_parse_round_trip_exact_inverse_all_forms ... ok
+test tests::hip15_checksums_match_independent_python_vectors ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-iota/cb982a55395cea5a/out/rail_iota-cb982a55395cea5a)
+
+running 11 tests
+test tests::bech32m_checksum_rejected ... ok
+test tests::bech32_checksum_verified_and_rejects_bad ... ok
+test tests::classify_covers_valid_and_invalid_forms ... ok
+test tests::hex_form_rejects_malformed ... ok
+test tests::hex_form_valid_distinct_class_and_converts ... ok
+test tests::legacy_tryte_rejected_as_named_class ... ok
+test tests::encode_decode_identity_per_class ... ok
+test tests::hrp_is_the_network_signal ... ok
+test tests::official_published_vector_decodes_to_hex ... ok
+test tests::unsupported_type_byte_named ... ok
+test tests::payload_types_classes_and_lengths ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-swift/44adce5dd659af33/out/rail_swift-44adce5dd659af33)
+
+running 18 tests
+test tests::access_class_stamp_matches_wallet_core ... ok
+test tests::bic_bad_length ... ok
+test tests::bic_branch_xxx_is_head_office ... ok
+test tests::bic_bad_position_classes ... ok
+test tests::bic_location_semantics_are_typed ... ok
+test tests::bic_valid_published_examples_8_and_11 ... ok
+test tests::capability_direction_and_limit ... ok
+test tests::destination_disagreement_surfaces_component_reason ... ok
+test tests::iban_bad_shapes ... ok
+test tests::destination_pair_and_iban_only_both_valid ... ok
+test tests::iban_mod97_corruption_is_rejected ... ok
+test tests::iban_print_format_is_accepted_and_normalised ... ok
+test tests::iban_unknown_country_is_structure_and_mod97_only_typed ... ok
+test tests::iban_valid_python_generated_vectors ... ok
+test tests::capability_no_partner_is_partner_required_not_available ... ok
+test tests::iban_valid_published_registry_examples ... ok
+test tests::wallet_core_consistency_deltas_are_pinned ... ok
+test tests::iban_wrong_country_length_rejected_despite_valid_mod97 ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-xdc/3e25de1dd1db4c3c/out/rail_xdc-3e25de1dd1db4c3c)
+
+running 8 tests
+test tests::classify_covers_invalid_forms ... ok
+test tests::bad_checksum_rejected ... ok
+test tests::encode_parse_round_trip_exact_inverse ... ok
+test tests::checksummed_vectors_encode_and_parse ... ok
+test tests::lowercase_and_uppercase_unchecksummed_accepted_but_flagged ... ok
+test tests::keccak256_known_vectors ... ok
+test tests::evm_0x_form_is_valid_distinct_class_and_converts ... ok
+test tests::xdc_checksum_is_plain_eip55_over_bare_hex ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-xlm/b84a212f66fc2214/out/rail_xlm-b84a212f66fc2214)
+
+running 7 tests
+test tests::base32_invalid_characters_rejected ... ok
+test tests::base32_rfc4648_vectors ... ok
+test tests::classify_covers_valid_and_invalid_forms ... ok
+test tests::crc16_xmodem_check_value ... ok
+test tests::strkey_rejects_secret_seed_version_for_account_classify ... ok
+test tests::strkey_bad_checksum_rejected ... ok
+test tests::strkey_round_trip_and_version_classification ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-xmr/021ada4b603fce7c/out/rail_xmr-021ada4b603fce7c)
+
+running 13 tests
+test tests::block_base58_rejects_invalid_block_lengths_and_overflow ... ok
+test tests::bad_length_94_and_96_chars_rejected ... ok
+test tests::block_base58_block_sizes_and_round_trip ... ok
+test tests::bad_checksum_rejected ... ok
+test tests::classify_covers_all_valid_kinds_and_invalid_reasons ... ok
+test tests::keccak256_known_vectors ... ok
+test tests::integrated_address_payment_id_round_trip ... ok
+test tests::published_example_addresses_verify ... ok
+test tests::standard_mainnet_valid_decodes_and_encodes ... ok
+test tests::testnet_and_stagenet_classes_all_valid ... ok
+test tests::encode_decode_exact_inverses_for_every_class ... ok
+test tests::unknown_network_byte_rejected ... ok
+test tests::subaddress_class_decodes_and_encodes ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rail-xrp/cb585811aa6db0c0/out/rail_xrp-cb585811aa6db0c0)
+
+running 6 tests
+test tests::classic_to_x_address_conversion_identity ... ok
+test tests::classify_covers_classic_xaddress_and_invalid_forms ... ok
+test tests::classic_address_checksum_verified_and_rejects_bad ... ok
+test tests::ripple_alphabet_base58check_round_trip ... ok
+test tests::xaddress_published_vectors_decode_and_encode ... ok
+test tests::xaddress_tag_flag_semantics ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_account_protection
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_ai_receptionist_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_alias_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_assistant_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_assistant_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_auth_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_authenticator_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_authenticator_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_breach_watch
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_calendar_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_calendar_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_carrier_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_contacts_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_contacts_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_crypto
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_dns_filter
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_docs_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_docs_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_drive_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_drive_e2ee
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_drive_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_fax_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_identity
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_iso20022
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_mail_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_mail_jobs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_mail_portal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_meet_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_meet_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_messaging_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_mobile_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_org_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_pass_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_pass_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_photos_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_photos_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_receptionist_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_sheets_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_sheets_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_sync_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_telephony_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_vpn_control
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_vpn_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_wallet_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_wallet_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_web_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_writer_service
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests il_zip
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_ada
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_algo
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_btc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_circle
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_evm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_fednow
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_hbar
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_iota
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_swift
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_xdc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_xlm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_xmr
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rail_xrp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+# EXIT_CODE: 0
+# finished: 2026-11-18T18:04:17Z

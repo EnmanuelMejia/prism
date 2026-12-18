@@ -1,0 +1,14 @@
+[package]
+name = "il-fax-service"
+version.workspace = true
+edition.workspace = true
+description = "Fax service: send/receive, email-fax, cover pages, archive. Spec G-F1, F-1..F-8."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-carrier-core.workspace = true
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

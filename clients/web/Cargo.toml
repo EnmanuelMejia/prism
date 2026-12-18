@@ -1,0 +1,66 @@
+[package]
+name = "il-web-client"
+version.workspace = true
+edition.workspace = true
+description = "Unified web client (Rust to WASM) for all products. Spec G-C1."
+license.workspace = true
+publish = false
+
+# `cdylib` for the WASM binding (stage 2, lane L-151); `rlib` keeps the
+# native build/tests intact.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+il-mail-core.workspace = true
+il-drive-core.workspace = true
+il-photos-core.workspace = true
+il-vpn-core.workspace = true
+il-meet-core.workspace = true
+il-assistant-core.workspace = true
+il-authenticator-core.workspace = true
+il-wallet-core.workspace = true
+il-docs-core.workspace = true
+il-drive-e2ee.workspace = true
+il-crypto.workspace = true
+il-identity.workspace = true
+il-pass-core.workspace = true
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+# The WASM binding only: the host page hands a view-model JSON to the
+# export and sets innerHTML from the returned HTML string, so
+# wasm-bindgen alone suffices — no web-sys (lane L-151).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+# `getrandom` (transitive, via the crypto stack) refuses wasm32
+# without its `js` feature; enabling it for the wasm target only is
+# what lets the whole crate compile for the browser. No new crates:
+# getrandom, wasm-bindgen and js-sys are all already in Cargo.lock.
+getrandom = { version = "0.2", features = ["js"] }
+# Same story for `uuid` (transitive): on wasm32 it demands a named
+# randomness source; its `js` feature routes randomness through
+# wasm-bindgen/js-sys (both already in Cargo.lock at the locked
+# versions — the `rng-getrandom` route is NOT used: it re-resolves
+# uuid and drags a new getrandom into the lock).
+uuid = { version = "1", features = ["js"] }
+
+[dev-dependencies]
+il-auth-service = { path = "../../servers/il-auth-service" }
+il-calendar-service = { path = "../../servers/il-calendar-service" }
+il-drive-service = { path = "../../servers/il-drive-service" }
+il-pass-service = { path = "../../servers/il-pass-service" }
+il-org-service = { path = "../../servers/il-org-service" }
+il-dns-filter = { path = "../../servers/il-dns-filter" }
+il-alias-service = { path = "../../servers/il-alias-service" }
+il-breach-watch = { path = "../../servers/il-breach-watch" }
+il-account-protection = { path = "../../servers/il-account-protection" }
+il-authenticator-service = { path = "../../servers/il-authenticator-service" }
+il-wallet-service = { path = "../../servers/il-wallet-service" }
+il-assistant-service = { path = "../../servers/il-assistant-service" }
+il-mail-portal = { path = "../../servers/il-mail-portal" }
+il-vpn-control = { path = "../../servers/il-vpn-control" }
+il-docs-service = { path = "../../servers/il-docs-service" }

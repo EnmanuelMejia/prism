@@ -1,0 +1,4 @@
+# Scaffold (foundation M2-8 down payment). Real formatting policy is set
+# with the first implementation wave.
+edition = "2021"
+max_width = 100

@@ -1,0 +1,110 @@
+################################################################################
+# DRAFT — NOT DEPLOYED. Wave 1 configs-as-code skeleton (charter §5, Wave 2 deploys).
+# Component: Stalwart (Rust, AGPL-3.0) — Interstitium Mail / Calendar / Contacts core.
+#
+# Spec rows this config serves (VISIONARY-EQUIVALENT-STACK-SPEC.md):
+#   §2.1 Mail:     M-1 SMTP/IMAP/POP3 · M-2 JMAP · M-3 native protocols (no Bridge)
+#                  M-5 plus-addressing · M-6/M-7 custom domains + catch-all
+#                  M-8 Sieve filters · M-9 vacation auto-reply · M-16 full-text search
+#                  M-18 SPF/DKIM/DMARC/ARC/MTA-STS/DANE · M-26 message size
+#                  M-28 retention/expunge · M-30 queue/throttle/DSN
+#   §2.3 Calendar: C-1..C-3, C-6 CalDAV + scheduling, C-8 .ics import (tooling, §4 M4)
+#   §2.4 Contacts: K-1..K-3 CardDAV/JMAP Contacts, K-7 retention
+#   §2.0:          accounts/quotas for the multi-user pool (6 users, generous quotas)
+#
+# Syntax note: Stalwart's real config language is its own TOML-based format;
+# keys below follow the published Stalwart configuration structure at skeleton
+# depth — section names and values are reviewed against the pinned Stalwart
+# version at Wave 2 review before anything is deployed.
+#
+# NETWORKING (Tailscale-first, configs/README.md): listeners bind <TAILNET_IP>.
+# Public SMTP (port 25) is DECISION D2 — still open. Both variants are shown;
+# the tailnet-only variant is the default in this draft.
+################################################################################
+
+[server]
+hostname = "<MAIL_HOSTNAME>"            # e.g. mail.<OWNER_DOMAIN> — D1 (mail identity/domain) also open
+# Storage on the RAID array foundation (goal frame); blob store may move to
+# Garage S3 later (spec §1) — embedded store is the Wave 2 starting point.
+[storage]
+data = { type = "rocksdb", path = "<STACK_ROOT>/stalwart/data" }
+fts  = { type = "rocksdb", path = "<STACK_ROOT>/stalwart/fts" }   # M-16 full-text index
+blob = { type = "fs",      path = "<STACK_ROOT>/stalwart/blobs" }
+lookup = { type = "rocksdb", path = "<STACK_ROOT>/stalwart/lookup" }
+
+# ---------------------------------------------------------------- listeners
+# D2 VARIANT A (default in this draft): tailnet-only. All protocols reachable
+# from the owner's devices over Tailscale; nothing public.
+[server.listener.tailnet-imap]
+bind = ["<TAILNET_IP>:993"]
+protocol = "imap"
+tls.implicit = true
+
+[server.listener.tailnet-submission]
+bind = ["<TAILNET_IP>:465"]
+protocol = "submission"
+tls.implicit = true
+
+[server.listener.tailnet-jmap]
+bind = ["<TAILNET_IP>:8443"]            # JMAP + DAV + management HTTP surface
+protocol = "http"
+tls.implicit = true
+
+[server.listener.tailnet-managesieve]
+bind = ["<TAILNET_IP>:4190"]           # M-8 filter authoring from clients
+protocol = "managesieve"
+tls.implicit = true
+
+[server.listener.tailnet-pop3]
+bind = ["<TAILNET_IP>:995"]
+protocol = "pop3"
+tls.implicit = true
+
+# D2 VARIANT B (commented — enable ONLY on the owner's D2 ruling):
+# Public SMTP for receiving internet mail, ideally on a small public relay
+# forwarding over the tailnet rather than on this host directly.
+# [server.listener.public-smtp]
+# bind = ["0.0.0.0:25"]
+# protocol = "smtp"
+
+# ---------------------------------------------------------------- TLS / ACME
+# Stalwart terminates its own TLS with ACME where directly exposed (spec §1).
+# Behind the proxy instead? Decide at Wave 2 review; do not run both blindly.
+[certificate.default]
+cert = "%{file:<STACK_ROOT>/secrets/tls/<MAIL_HOSTNAME>.crt}%"
+key  = "%{file:<STACK_ROOT>/secrets/tls/<MAIL_HOSTNAME>.key}%"
+# Secret material lives under <STACK_ROOT>/secrets, owner-held, never in git.
+
+# ---------------------------------------------------------------- mail core
+[queue]
+# M-30: distributed queue, throttling, DSN handling are Stalwart built-ins;
+# values at review time against sending-volume reality (Q-1: the reference
+# counted RECIPIENTS against send quotas — our self-host sets sane local caps).
+path = "<STACK_ROOT>/stalwart/queue"
+
+[session.data]
+# M-26: message size at or above the reference's 25 MB class.
+max-message-size = 52428800             # 50 MiB skeleton value, confirm at review
+
+[spam-filter]
+enable = true                           # M-17: built-in Bayesian/rule/DNSBL filtering
+
+# M-18: DKIM signing per domain, automated rotation is built in.
+# One block per custom domain (M-6); DKIM/SPF/DMARC records are published in
+# DNS at deploy time (D1 gates the domain list).
+# [[dkim.sign]] domain = "<OWNER_DOMAIN>" selector = "<SELECTOR>" ...
+
+# M-5: plus-addressing via recipient delimiter.
+[session.rcpt]
+# recipient-delimiter = "+"
+
+# M-7: catch-all per domain is a routing/account rule — authored per domain
+# at data-load time (§4 M1 note: existing filters re-authored as Sieve, M-8).
+
+# M-28: retention/expunge per mailbox role (spam/trash auto-purge schedules)
+# authored as account/role policy at Wave 2 review.
+
+# ---------------------------------------------------------------- DAV
+# CalDAV + scheduling (C-2/C-3) and CardDAV (K-1) ride the JMAP/HTTP listener;
+# no separate listener needed. C-6 note: full two-way CalDAV here is strictly
+# stronger than the reference's subscription-link story.

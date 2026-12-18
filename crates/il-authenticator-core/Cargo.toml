@@ -1,0 +1,18 @@
+[package]
+name = "il-authenticator-core"
+version.workspace = true
+edition.workspace = true
+description = "TOTP engine and sync blob, own key domain (Q-21). Spec G-S3, AU-1..AU-4."
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+hmac = "0.12"
+il-crypto.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+thiserror = "2"
+zeroize = "1"

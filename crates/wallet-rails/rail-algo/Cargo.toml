@@ -1,0 +1,11 @@
+[package]
+name = "rail-algo"
+version.workspace = true
+edition.workspace = true
+description = "Wallet rail adapter: Algorand ALGO, ISO 20022-aligned. Spec W-7."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-iso20022.workspace = true
+sha2 = "0.10"

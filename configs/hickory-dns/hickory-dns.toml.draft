@@ -1,0 +1,19 @@
+################################################################################
+# DRAFT — NOT DEPLOYED. Wave 1 configs-as-code skeleton (fix fleet 2026-10-22).
+# Component: hickory-dns (Rust) — base resolver for il-dns-filter (G-V2, V-7).
+# NETWORKING (Tailscale-first, configs/README.md): tailnet-scoped only.
+# Placeholders are <ANGLE-BRACKET> tokens; no real values, no public binds.
+################################################################################
+
+# Tailnet-facing filtered resolver (NetShield-class levels live in il-dns-filter).
+listen_addrs = ["<TAILNET_IP>"]
+listen_port = 53
+
+[zones]
+# Local zone + curated blocklist sources are filled at Wave 2/6 review.
+blocklist_urls = ["<BLOCKLIST_URL>"]
+filter_level = "<FILTER_LEVEL>"   # per-profile level comes from G-V1 profiles
+
+# Upstream resolvers (placeholders; DoT/DoH endpoints chosen at review).
+[[upstream]]
+address = "<UPSTREAM_RESOLVER>"

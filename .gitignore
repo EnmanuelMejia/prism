@@ -1,0 +1,13 @@
+/target
+
+# Future in-tree real configs / secrets (foundation M2-12). Reviewed real
+# configs must never be committed beside their drafts. These patterns match
+# exact .env / secrets shapes only -- they do NOT match *.draft files, so
+# every DRAFT skeleton in configs/ stays tracked.
+secrets/
+**/secrets/
+.env
+*.env
+*.key
+*.pem
+configs/*/env

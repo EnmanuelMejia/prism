@@ -1,0 +1,18 @@
+[package]
+name = "il-authenticator-service"
+version.workspace = true
+edition.workspace = true
+description = "Authenticator encrypted sync store. Spec G-S3, AU-2."
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+il-authenticator-core.workspace = true
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+il-crypto.workspace = true

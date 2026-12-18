@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<!--
+  Prism — by Interstitium Labs — browser host page (lane L-R2).
+
+  The ONE desktop web app's browser shell: a single self-contained
+  page (no external assets, no CDN) that loads the Rust/WASM client
+  (`il-web-client`, compiled to wasm32 and processed by wasm-bindgen)
+  and mounts the shell navigation plus the Calendar and Pass module
+  containers, rendering each through the wasm module's exports.
+
+  Packaging: `il_web_client.js` and `il_web_client_bg.wasm` are the
+  wasm-bindgen build outputs; they are placed beside this page at
+  packaging time and are NOT checked into this crate.
+
+  Honest state (2026-11-26): this page has NOT been exercised in a
+  real browser in its lane. Its contract is pinned by the native
+  test `host_page_references_only_existing_exports` in
+  `clients/web/tests/pass_render_flow.rs`: every export this page
+  calls exists in the crate's WASM_EXPORTS set and in the wasm
+  module's source, and each export delegates to a natively
+  test-covered renderer. On load the page renders the exports'
+  empty states; live data wiring (fetch from the services,
+  client-side decryption, re-render with real view data) is a named
+  remainder — `prismShowPassItem` below is the one dynamic entry
+  point, invoked with a decrypted item JSON when a vault item is
+  selected once that wiring lands.
+
+  Update (2026-12-11, W6 host-page exercise harness):
+  clients/web/tests/host_page_exercise.rs extracts this page's
+  own EMPTY literals and mount table and renders all 29 boot
+  mounts through the real Rust bridges, asserting every looked-up
+  id exists exactly once and every panel shows its named empty
+  state with no error section. The calendar agenda parsing moved
+  out of the wasm-only module in the same run, so no export logic
+  is untested natively.
+
+  Update (2026-12-11 16:19 EST, W6 real-browser exercise): this
+  page HAS now been exercised in a real browser engine. The
+  client was built for wasm32-unknown-unknown (release), the JS
+  glue generated with the prebuilt wasm-bindgen CLI 0.2.130
+  (matching the locked library version), the packaged page
+  served over local HTTP, and loaded in Chrome for Testing
+  159.0.8154.6 (headless shell): all 29 boot mounts populated
+  with their named empty states, the shell navigation rendered,
+  no error section appeared, and the only console message was
+  the wasm-bindgen init deprecation warning. The 2 dynamic Pass
+  mounts stay empty until invoked, by design. Live data wiring
+  (fetch, client-side decryption, re-render) remains the named
+  remainder — the browser exercise proves the packaged page
+  boots and renders, not that it talks to services.
+  Evidence: evidence/browser-exercise-20261211-1619.md in the
+  clone-build record.
+
+  Update (2026-12-11 22:19 EST, W6 live data wiring — Org):
+  the first live panel wiring has landed. `prismLoadLiveOrg`
+  below fetches the Org service's list endpoint and re-renders
+  the Org panel through the same wasm export as the boot
+  mount; any failure keeps the boot empty state. The wiring's
+  shape match and failure discipline are verified against the
+  real il-org-service over real HTTP by the native test
+  clients/web/tests/live_wiring_flow.rs (the Rust `live`
+  module). The packaged page with the live loader has NOT been
+  re-exercised in a browser this run, and live wiring for the
+  other panels plus client-side decryption remain named
+  remainders.
+
+  Update (2026-12-12 04:19 EST, W6 live data wiring — DNS):
+  the second live panel wiring has landed. `prismLoadLiveDns`
+  below fetches the DNS Filter service's list endpoint and
+  re-renders the DNS panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified
+  against the real il-dns-filter service over real HTTP by
+  the native test clients/web/tests/live_wiring_flow.rs (the
+  Rust `live` module). The packaged page with this loader has
+  NOT been re-exercised in a browser this run, and live wiring
+  for the remaining panels plus client-side decryption remain
+  named remainders.
+
+  Update (2026-12-12 10:19 EST, W6 live data wiring — Aliases):
+  the third live panel wiring has landed. `prismLoadLiveAliases`
+  below fetches the Alias service's list endpoint and
+  re-renders the Aliases panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified
+  against the real il-alias-service over real HTTP by the
+  native test clients/web/tests/live_wiring_flow.rs (the Rust
+  `live` module). The packaged page with this loader has NOT
+  been re-exercised in a browser this run, and live wiring for
+  the remaining panels plus client-side decryption remain
+  named remainders.
+
+  Update (2026-12-12 16:19 EST, W6 live data wiring — Breach Watch):
+  the fourth live panel wiring has landed. `prismLoadLiveBreach`
+  below fetches the Breach Watch service's findings endpoint and
+  re-renders the Breach Watch panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified against
+  the real il-breach-watch service over real HTTP by the native test
+  clients/web/tests/live_wiring_flow.rs (the Rust `live` module).
+  The packaged page with this loader has NOT been re-exercised in a
+  browser this run, and live wiring for the remaining panels plus
+  client-side decryption remain named remainders.
+
+  Update (2026-12-14 16:19 EST, W6 live data wiring — Authenticator):
+  the sixth live panel wiring has landed. `prismLoadLiveAuthenticator`
+  below fetches the Authenticator service's devices endpoint and
+  re-renders the Authenticator panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified against
+  the real il-authenticator-service over real HTTP by the native test
+  clients/web/tests/live_wiring_flow.rs (the Rust `live` module).
+  The packaged page with this loader has NOT been re-exercised in a
+  browser this run, and live wiring for the remaining panels plus
+  client-side decryption remain named remainders.
+
+  Update (2026-12-14 22:19 EST, W6 live data wiring - Wallet):
+  the seventh live panel wiring has landed. `prismLoadLiveWallet`
+  below fetches the Wallet service's accounts endpoint and
+  re-renders the Wallet panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified
+  against the real il-wallet-service over real HTTP by the
+  native test clients/web/tests/live_wiring_flow.rs (the Rust
+  `live` module). The loader is read-only: it fetches the
+  account list only - no deposit, transfer or withdrawal is
+  performed - and the renderer never renders the account
+  owner or the raw scaled balances. The packaged page with
+  this loader has NOT been re-exercised in a browser this
+  run, and live wiring for the remaining panels plus
+  client-side decryption remain named remainders.
+
+  Update (2026-12-15 04:19 EST, W6 live data wiring - Assistant):
+  the eighth live panel wiring has landed. `prismLoadLiveAssistant`
+  below fetches the Assistant service's conversations endpoint and
+  re-renders the Assistant panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified
+  against the real il-assistant-service over real HTTP by the
+  native test clients/web/tests/live_wiring_flow.rs (the Rust
+  `live` module). The loader is read-only: it fetches the
+  conversation list only - no conversation is created, no
+  message is appended and no completion is requested - and the
+  renderer never renders the conversation owner. The packaged
+  page with this loader has NOT been re-exercised in a browser
+  this run, and live wiring for the remaining panels plus
+  client-side decryption remain named remainders.
+
+  Update (2026-12-15 10:19 EST, W6 live data wiring - Mail):
+  the ninth live panel wiring has landed. `prismLoadLiveMail`
+  below fetches the Mail portal's messages endpoint and
+  re-renders the Mail panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified
+  against the real il-mail-portal over real HTTP by the
+  native test clients/web/tests/live_wiring_flow.rs (the Rust
+  `live` module). The loader is read-only: it fetches the
+  message list only - no message is created, moved, flagged
+  or sent - and the renderer never renders message bodies.
+  The packaged page with this loader has NOT been re-exercised
+  in a browser this run, and live wiring for the remaining
+  panels plus client-side decryption remain named remainders.
+
+  Update (2026-12-15 16:19 EST, W6 live data wiring - VPN):
+  the tenth live panel wiring has landed. `prismLoadLiveVpn`
+  below fetches the VPN control service's networks endpoint
+  and re-renders the VPN panel through the same wasm export
+  as the boot mount; any failure keeps the boot empty state.
+  The wiring's shape match and failure discipline are verified
+  against the real il-vpn-control over real HTTP by the
+  native test clients/web/tests/live_wiring_flow.rs (the Rust
+  `live` module). The service returns the bare network array
+  the bridge parses (the bridge's original envelope
+  expectation was corrected to the service's true shape this
+  run), scoped to the authenticated token's own networks.
+  The loader is read-only: it fetches the network list only -
+  no network or peer is created, no client config is fetched
+  and no server config is read - and the renderer never
+  renders key material. The packaged page with this loader
+  has NOT been re-exercised in a browser this run, and live
+  wiring for the remaining panels plus client-side decryption
+  remain named remainders.
+
+  Update (2026-12-15 22:19 EST, W6 live data wiring - Docs):
+  the eleventh live panel wiring has landed. `prismLoadLiveDocs`
+  below fetches the Docs service's documents endpoint and
+  re-renders the Docs panel through the same wasm export as
+  the boot mount; any failure keeps the boot empty state. The
+  wiring's shape match and failure discipline are verified
+  against the real il-docs-service over real HTTP by the
+  native test clients/web/tests/live_wiring_flow.rs (the Rust
+  `live` module). The service returns the {"documents": [...]}
+  envelope the bridge parses, scoped to the authenticated
+  caller's own documents plus documents shared with them.
+  The loader is read-only: it fetches the document list only -
+  no document is created, edited or deleted - and the
+  renderer never renders block bodies, the owner, or Drive
+  node references. The packaged page with this loader has
+  NOT been re-exercised in a browser this run, and live
+  wiring for the remaining panels plus client-side decryption
+  remain named remainders.
+
+  Update (2026-12-16 04:19 EST, W6 live data wiring - Drive):
+  the twelfth live panel wiring has landed, including a
+  bridge shape correction. `prismLoadLiveDrive` below fetches
+  the Drive service's root-children endpoint and re-renders
+  the Drive panel through the same wasm export as the boot
+  mount; any failure keeps the boot empty state. The wiring's
+  shape match and failure discipline are verified against the
+  real il-drive-service over real HTTP by the native test
+  clients/web/tests/live_wiring_flow.rs (the Rust `live`
+  module). The service returns the bare [node_json] array
+  the bridge parses - the bridge's original {"nodes": [...]}
+  envelope of flat view fields never matched the service, so
+  the bridge was corrected to the service's true shape (core
+  Node serialization plus effective_role, nested NodeKind
+  kind, `parent` field), following the VPN panel's
+  correction precedent - scoped to the nodes the
+  authenticated token holds a role on. The loader is
+  read-only: it fetches the root node list only - no node is
+  created, renamed, moved or deleted, and no blob is
+  fetched - and the renderer never renders blob references
+  or the owner. The packaged page with this loader has NOT
+  been re-exercised in a browser this run, and live wiring
+  for the remaining panels plus client-side decryption
+  remain named remainders.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism — by Interstitium Labs</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; }
+  nav.shell-navigation ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+  section { margin-block: 1.5rem; }
+  .empty-state { color: #666; }
+  .pass-secret { font-family: monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prism</h1>
+  <div id="shell-navigation"></div>
+</header>
+<main>
+  <section id="calendar-panel" aria-label="Calendar">
+    <h2>Calendar</h2>
+    <div id="calendar-view"></div>
+  </section>
+  <section id="drive-panel" aria-label="Drive">
+    <h2>Drive</h2>
+    <div id="drive-files"></div>
+  </section>
+  <section id="contacts-panel" aria-label="Contacts">
+    <h2>Contacts</h2>
+    <div id="contacts-list"></div>
+  </section>
+  <section id="photos-panel" aria-label="Photos">
+    <h2>Photos</h2>
+    <div id="photos-list"></div>
+  </section>
+  <section id="docs-panel" aria-label="Docs">
+    <h2>Docs</h2>
+    <div id="docs-list"></div>
+  </section>
+  <section id="sheets-panel" aria-label="Sheets">
+    <h2>Sheets</h2>
+    <div id="sheets-list"></div>
+  </section>
+  <section id="aliases-panel" aria-label="Aliases">
+    <h2>Aliases</h2>
+    <div id="aliases-list"></div>
+  </section>
+  <section id="vpn-panel" aria-label="VPN">
+    <h2>VPN</h2>
+    <div id="vpn-networks"></div>
+  </section>
+  <section id="wallet-panel" aria-label="Wallet">
+    <h2>Wallet</h2>
+    <div id="wallet-accounts"></div>
+  </section>
+  <section id="meet-panel" aria-label="Meet">
+    <h2>Meet</h2>
+    <div id="meet-meetings"></div>
+  </section>
+  <section id="fax-panel" aria-label="Fax">
+    <h2>Fax</h2>
+    <div id="fax-jobs"></div>
+  </section>
+  <section id="mail-panel" aria-label="Mail">
+    <h2>Mail</h2>
+    <div id="mail-messages"></div>
+  </section>
+  <section id="messaging-panel" aria-label="Messaging">
+    <h2>Messaging</h2>
+    <div id="messaging-conversations"></div>
+  </section>
+  <section id="org-panel" aria-label="Org">
+    <h2>Org</h2>
+    <div id="org-list"></div>
+  </section>
+  <section id="assistant-panel" aria-label="Assistant">
+    <h2>Assistant</h2>
+    <div id="assistant-conversations"></div>
+  </section>
+  <section id="phone-panel" aria-label="Phone">
+    <h2>Phone</h2>
+    <div id="phone-numbers"></div>
+  </section>
+  <section id="voicemail-panel" aria-label="Voicemail">
+    <h2>Voicemail</h2>
+    <div id="voicemail-messages"></div>
+  </section>
+  <section id="receptionist-panel" aria-label="Receptionist">
+    <h2>Receptionist</h2>
+    <div id="receptionist-attendants"></div>
+  </section>
+  <section id="account-panel" aria-label="Account">
+    <h2>Account</h2>
+    <div id="account-security-events"></div>
+  </section>
+  <section id="breach-panel" aria-label="Breach Watch">
+    <h2>Breach Watch</h2>
+    <div id="breach-findings"></div>
+  </section>
+  <section id="dns-panel" aria-label="DNS Filter">
+    <h2>DNS Filter</h2>
+    <div id="dns-profiles"></div>
+  </section>
+  <section id="writer-panel" aria-label="Writer">
+    <h2>Writer</h2>
+    <div id="writer-jobs"></div>
+  </section>
+  <section id="authenticator-panel" aria-label="Authenticator">
+    <h2>Authenticator</h2>
+    <div id="authenticator-devices"></div>
+  </section>
+  <section id="pass-panel" aria-label="Pass">
+    <h2>Pass</h2>
+    <div id="pass-vaults"></div>
+    <div id="pass-item-detail"></div>
+    <div id="pass-item-edit"></div>
+    <div id="pass-health"></div>
+    <div id="pass-generator"></div>
+    <div id="pass-import-form"></div>
+    <div id="pass-import-report"></div>
+  </section>
+</main>
+<script type="module">
+import init, * as wasm from './il_web_client.js';
+
+// Initial view data: the empty states. The agenda range is empty
+// and carries no occurrences; the vault list is empty; the health
+// report is the core report's zero value (all fields present, as
+// its serde shape requires).
+const EMPTY_AGENDA_JSON = JSON.stringify({
+  range_start: 0,
+  range_end: 0,
+  occurrences: []
+});
+const EMPTY_VAULTS_JSON = JSON.stringify({ vaults: [] });
+const EMPTY_DRIVE_JSON = JSON.stringify([]);
+const EMPTY_CONTACTS_JSON = JSON.stringify({ contacts: [] });
+const EMPTY_PHOTOS_JSON = JSON.stringify({ photos: [] });
+const EMPTY_DOCS_JSON = JSON.stringify({ documents: [] });
+const EMPTY_WORKBOOKS_JSON = JSON.stringify({ workbooks: [] });
+const EMPTY_ALIASES_JSON = JSON.stringify({ aliases: [] });
+const EMPTY_VPN_JSON = JSON.stringify([]);
+const EMPTY_WALLET_JSON = JSON.stringify({ accounts: [] });
+const EMPTY_MEETINGS_JSON = JSON.stringify([]);
+const EMPTY_FAX_JSON = JSON.stringify([]);
+const EMPTY_AUTHENTICATOR_JSON = JSON.stringify([]);
+const EMPTY_MAIL_JSON = JSON.stringify({ messages: [] });
+const EMPTY_MESSAGING_JSON = JSON.stringify([]);
+const EMPTY_ORG_JSON = JSON.stringify({ orgs: [] });
+const EMPTY_ASSISTANT_JSON = JSON.stringify({ conversations: [] });
+const EMPTY_PHONE_JSON = JSON.stringify([]);
+const EMPTY_VOICEMAIL_JSON = JSON.stringify([]);
+const EMPTY_RECEPTIONIST_JSON = JSON.stringify([]);
+const EMPTY_ACCOUNT_JSON = JSON.stringify([]);
+const EMPTY_BREACH_JSON = JSON.stringify({ findings: [] });
+const EMPTY_DNS_JSON = JSON.stringify({ profiles: [] });
+const EMPTY_WRITER_JSON = JSON.stringify([]);
+const EMPTY_HEALTH_JSON = JSON.stringify({
+  total_items: 0,
+  login_items: 0,
+  weak_passwords: 0,
+  weak_password_ids: [],
+  reused_passwords: 0,
+  reused_password_ids: [],
+  missing_totp: 0,
+  missing_totp_ids: [],
+  old_passwords: 0,
+  old_password_ids: [],
+  compromised: false,
+  compromised_items: 0,
+  breach_check_performed: false
+});
+
+const EMPTY_GENERATOR_JSON = JSON.stringify({
+  candidate: '',
+  mode: 'password',
+  size: 20,
+  symbols: true
+});
+const EMPTY_IMPORT_REPORT_JSON = JSON.stringify({
+  vaults_seen: 0,
+  items_seen: 0,
+  items_imported: 0,
+  items_skipped: 0,
+  extra_items_created: 0,
+  logins: 0,
+  notes: 0,
+  cards: 0,
+  identities: 0,
+  totps: 0,
+  skip_reasons: []
+});
+
+// The item-detail entry point: called with one decrypted item's
+// JSON (the `il_pass_core::Item` shape) when live wiring selects a
+// vault item. Renders through the same tested export as everything
+// else on this page.
+window.prismShowPassItem = function (itemJson) {
+  document.getElementById('pass-item-detail').innerHTML =
+    wasm.render_pass_item_detail_json(itemJson);
+};
+
+// The item-edit entry point: called with one decrypted item's JSON
+// when live wiring opens the item for editing. The rendered form
+// never pre-fills a secret (see the render module's discipline).
+window.prismShowPassEdit = function (itemJson) {
+  document.getElementById('pass-item-edit').innerHTML =
+    wasm.render_pass_item_edit_form_json(itemJson);
+};
+
+// Live data wiring (W6 slice, 2026-12-11): the Org panel is the
+// first live-wired panel. Its service list response IS the
+// render_org_list_json bridge's input shape, verified against
+// the real il-org-service over real HTTP by the native test
+// clients/web/tests/live_wiring_flow.rs (the Rust `live` module
+// is the same registry/endpoint/classification the native
+// surface uses). Call with the Org service base URL and the
+// suite session token: on a 2xx response the panel re-renders
+// with real service data; on ANY failure (auth, HTTP, transport,
+// malformed body) the panel KEEPS its boot empty state — live
+// wiring never fabricates rows. All other panels remain
+// boot-empty until their own wiring slices land.
+window.prismLoadLiveOrg = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/orgs', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_org_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('org-list').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// Live data wiring (W6 slice, 2026-12-12): the DNS Filter panel
+// is the second live-wired panel. Its service list response IS
+// the render_dns_profile_list_json bridge's input shape, and
+// the service scopes the list to the session token's account,
+// verified against the real il-dns-filter service over real
+// HTTP by the native test clients/web/tests/live_wiring_flow.rs.
+// Call with the DNS Filter service base URL and the suite
+// session token: on a 2xx response the panel re-renders with
+// real service data; on ANY failure the panel KEEPS its boot
+// empty state — live wiring never fabricates rows.
+window.prismLoadLiveDns = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/profiles', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_dns_profile_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('dns-profiles').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// Live data wiring (W6 slice, 2026-12-12): the Aliases panel
+// is the third live-wired panel. Its service list response IS
+// the render_alias_list_json bridge's input shape, and the
+// service scopes the list to the authenticated caller's
+// account, verified against the real il-alias-service over
+// real HTTP by the native test
+// clients/web/tests/live_wiring_flow.rs. Call with the Alias
+// service base URL and the suite session token: on a 2xx
+// response the panel re-renders with real service data; on
+// ANY failure the panel KEEPS its boot empty state — live
+// wiring never fabricates rows.
+window.prismLoadLiveAliases = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/aliases', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_alias_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('aliases-list').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// Live data wiring (W6 slice, 2026-12-12): the Breach Watch panel
+// is the fourth live-wired panel. Its service list response IS
+// the render_breach_finding_list_json bridge's input shape, and
+// the service derives the findings from the authenticated
+// caller's own active watches, verified against the real
+// il-breach-watch service over real HTTP by the native test
+// clients/web/tests/live_wiring_flow.rs. Call with the Breach
+// Watch service base URL and the suite session token: on a 2xx
+// response the panel re-renders with real service data; on
+// ANY failure the panel KEEPS its boot empty state — live
+// wiring never fabricates rows.
+window.prismLoadLiveBreach = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/findings', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_breach_finding_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('breach-findings').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// Live data wiring (W6 slice, 2026-12-12): the Account panel
+// is the fifth live-wired panel. Its service list response IS
+// the render_account_security_event_list_json bridge's input
+// shape (a bare array of events), and the service scopes the
+// list to the authenticated token's account, verified against
+// the real il-account-protection service over real HTTP by
+// the native test clients/web/tests/live_wiring_flow.rs.
+// The bridge reduces raw IP coordinates to their presence,
+// never rendering them. Call with the Account Protection
+// service base URL and the suite session token: on a 2xx
+// response the panel re-renders with real service data; on
+// ANY failure the panel KEEPS its boot empty state — live
+// wiring never fabricates rows.
+window.prismLoadLiveAccount = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/events', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_account_security_event_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('account-security-events').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// Live data wiring (W6 slice, 2026-12-14): the Authenticator
+// panel is the sixth live-wired panel. Its service list
+// response IS the render_authenticator_device_list_json
+// bridge's input shape (a bare array of public device
+// records), and the service scopes the list to the
+// authenticated token's account, verified against the real
+// il-authenticator-service over real HTTP by the native test
+// clients/web/tests/live_wiring_flow.rs. The service's public
+// view already omits the account identity. Call with the
+// Authenticator service base URL and the suite session token:
+// on a 2xx response the panel re-renders with real service
+// data; on ANY failure the panel KEEPS its boot empty state —
+// live wiring never fabricates rows.
+window.prismLoadLiveAuthenticator = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/devices', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_authenticator_device_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('authenticator-devices').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// W6 live data wiring - Wallet (driver run 2026-12-14):
+// fetch the Wallet service's account list and re-render the
+// Wallet panel through the same export as the boot mount.
+// The wiring's shape match and failure discipline are
+// verified against the real il-wallet-service over real HTTP
+// by the native test clients/web/tests/live_wiring_flow.rs.
+// The service scopes the list to the caller's own accounts;
+// the renderer never renders the account owner or the raw
+// scaled balances. The loader is read-only: no deposit,
+// transfer or withdrawal is performed. Call with the Wallet
+// service base URL and the suite session credential: on a
+// 2xx response the panel re-renders with real service data;
+// on ANY failure the panel KEEPS its boot empty state -
+// live wiring never fabricates rows.
+window.prismLoadLiveWallet = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/accounts', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_wallet_account_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('wallet-accounts').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// W6 live data wiring (eighth panel, 2026-12-15): load the
+// Assistant panel from the real il-assistant-service. The
+// service's GET /api/v1/conversations returns the
+// {"conversations": [...]} envelope of summary views - exactly
+// what render_assistant_conversation_list_json parses - scoped
+// to the authenticated caller's own conversations, so no owner
+// parameter is needed or sent; the renderer never renders the
+// conversation owner. The loader is read-only: no conversation
+// is created, no message is appended and no completion is
+// requested. Call with the Assistant service base URL and the
+// suite session credential: on a 2xx response the panel
+// re-renders with real service data; on ANY failure the panel
+// KEEPS its boot empty state - live wiring never fabricates rows.
+window.prismLoadLiveAssistant = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/conversations', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_assistant_conversation_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('assistant-conversations').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+// Live Mail panel loader (W6 live data wiring, driver run
+// 2026-12-15 10:19 EST): fetches the Mail portal's message
+// list for the signed-in caller and re-renders the Mail
+// panel with real service data. The endpoint returns the
+// {"messages": [...]} envelope the mail bridge parses, scoped
+// server-side to the authenticated caller's own mailbox.
+// Call with the Mail portal base URL and the suite session
+// credential: on a 2xx response the panel re-renders with
+// real service data; on ANY failure the panel KEEPS its boot
+// empty state - live wiring never fabricates rows. The loader
+// is read-only and the renderer never renders message bodies.
+window.prismLoadLiveMail = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/messages', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_mail_message_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('mail-messages').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+window.prismLoadLiveVpn = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/networks', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_vpn_network_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('vpn-networks').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+window.prismLoadLiveDrive = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/children', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_drive_node_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('drive-files').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+window.prismLoadLiveDocs = async function (baseUrl, sessionToken) {
+  try {
+    const resp = await fetch(baseUrl + '/api/v1/documents', {
+      headers: sessionToken ? { 'Authorization': 'Bearer ' + sessionToken } : {}
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const body = await resp.text();
+    const html = wasm.render_doc_list_json(body);
+    if (html.indexOf('data-empty-state="error"') !== -1) {
+      return false;
+    }
+    document.getElementById('docs-list').innerHTML = html;
+    return true;
+  } catch (err) {
+    return false;
+  }
+};
+
+async function boot() {
+  try {
+    await init('./il_web_client_bg.wasm');
+    document.getElementById('shell-navigation').innerHTML =
+      wasm.render_navigation_html();
+    document.getElementById('calendar-view').innerHTML =
+      wasm.render_calendar_agenda_json(EMPTY_AGENDA_JSON);
+    document.getElementById('pass-vaults').innerHTML =
+      wasm.render_pass_vault_list_json(EMPTY_VAULTS_JSON);
+    document.getElementById('drive-files').innerHTML =
+      wasm.render_drive_node_list_json(EMPTY_DRIVE_JSON);
+    document.getElementById('contacts-list').innerHTML =
+      wasm.render_contact_list_json(EMPTY_CONTACTS_JSON);
+    document.getElementById('photos-list').innerHTML =
+      wasm.render_photo_list_json(EMPTY_PHOTOS_JSON);
+    document.getElementById('docs-list').innerHTML =
+      wasm.render_doc_list_json(EMPTY_DOCS_JSON);
+    document.getElementById('sheets-list').innerHTML =
+      wasm.render_workbook_list_json(EMPTY_WORKBOOKS_JSON);
+    document.getElementById('aliases-list').innerHTML =
+      wasm.render_alias_list_json(EMPTY_ALIASES_JSON);
+    document.getElementById('vpn-networks').innerHTML =
+      wasm.render_vpn_network_list_json(EMPTY_VPN_JSON);
+    document.getElementById('wallet-accounts').innerHTML =
+      wasm.render_wallet_account_list_json(EMPTY_WALLET_JSON);
+    document.getElementById('meet-meetings').innerHTML =
+      wasm.render_meet_meeting_list_json(EMPTY_MEETINGS_JSON);
+    document.getElementById('fax-jobs').innerHTML =
+      wasm.render_fax_job_list_json(EMPTY_FAX_JSON);
+    document.getElementById('authenticator-devices').innerHTML =
+      wasm.render_authenticator_device_list_json(EMPTY_AUTHENTICATOR_JSON);
+    document.getElementById('mail-messages').innerHTML =
+      wasm.render_mail_message_list_json(EMPTY_MAIL_JSON);
+    document.getElementById('messaging-conversations').innerHTML =
+      wasm.render_messaging_conversation_list_json(EMPTY_MESSAGING_JSON);
+    document.getElementById('org-list').innerHTML =
+      wasm.render_org_list_json(EMPTY_ORG_JSON);
+    document.getElementById('assistant-conversations').innerHTML =
+      wasm.render_assistant_conversation_list_json(EMPTY_ASSISTANT_JSON);
+    document.getElementById('phone-numbers').innerHTML =
+      wasm.render_phone_number_list_json(EMPTY_PHONE_JSON);
+    document.getElementById('voicemail-messages').innerHTML =
+      wasm.render_voicemail_message_list_json(EMPTY_VOICEMAIL_JSON);
+    document.getElementById('receptionist-attendants').innerHTML =
+      wasm.render_receptionist_attendant_list_json(EMPTY_RECEPTIONIST_JSON);
+    document.getElementById('account-security-events').innerHTML =
+      wasm.render_account_security_event_list_json(EMPTY_ACCOUNT_JSON);
+    document.getElementById('breach-findings').innerHTML =
+      wasm.render_breach_finding_list_json(EMPTY_BREACH_JSON);
+    document.getElementById('dns-profiles').innerHTML =
+      wasm.render_dns_profile_list_json(EMPTY_DNS_JSON);
+    document.getElementById('writer-jobs').innerHTML =
+      wasm.render_writer_job_list_json(EMPTY_WRITER_JSON);
+    document.getElementById('pass-health').innerHTML =
+      wasm.render_pass_health_json(EMPTY_HEALTH_JSON);
+    document.getElementById('pass-generator').innerHTML =
+      wasm.render_pass_generator_json(EMPTY_GENERATOR_JSON);
+    document.getElementById('pass-import-form').innerHTML =
+      wasm.render_pass_import_form_html();
+    document.getElementById('pass-import-report').innerHTML =
+      wasm.render_pass_import_report_json(EMPTY_IMPORT_REPORT_JSON);
+  } catch (err) {
+    document.getElementById('calendar-view').textContent =
+      'Prism failed to load its WebAssembly module: ' + err;
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

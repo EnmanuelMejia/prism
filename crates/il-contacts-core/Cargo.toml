@@ -1,0 +1,13 @@
+[package]
+name = "il-contacts-core"
+version.workspace = true
+edition.workspace = true
+description = "Contacts model: address books, contacts, vCard 4.0/3.0 mapping, search, dedup detection, sharing ACLs, CardDAV-shaped sync. Spec §2.4 K-1..K-8."
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }

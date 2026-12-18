@@ -1,0 +1,15 @@
+[package]
+name = "il-meet-core"
+version.workspace = true
+edition.workspace = true
+description = "Meet core: scheduling, rooms, join capability tokens, participant lifecycle, recording records, an SFU-style relay model of opaque media frames, and password-meeting E2EE chat (sender-key ratchet). Spec G-T1, T-1..T-7. This is a media-plane relay model, NOT WebRTC transport, and the chat construction is NOT RFC 9420 MLS."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-crypto.workspace = true
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }

@@ -1,0 +1,11 @@
+[package]
+name = "il-assistant-core"
+version.workspace = true
+edition.workspace = true
+description = "Assistant chat store and Projects model. Spec G-A1/G-A2, A-1..A-7."
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

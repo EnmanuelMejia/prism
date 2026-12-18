@@ -1,0 +1,13 @@
+[package]
+name = "il-vpn-core"
+version.workspace = true
+edition.workspace = true
+description = "VPN profile model and per-OS profile generators. Spec G-V1, §2.6."
+license.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.22"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

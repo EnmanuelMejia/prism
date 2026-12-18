@@ -1,0 +1,12 @@
+[package]
+name = "il-sync-core"
+version.workspace = true
+edition.workspace = true
+description = "Sync-engine interfaces: journal, conflicts, pin/placeholder states. Spec D-2/D-3."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-drive-core.workspace = true
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

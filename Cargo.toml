@@ -1,0 +1,69 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/il-*",
+    "crates/wallet-rails/rail-*",
+    "servers/*",
+    "clients/web",
+    "clients/mobile-ffi",
+]
+# Native mobile shells live in clients/android and clients/ios (Kotlin/Swift, not Cargo).
+# Member globs are deliberately narrow (fix1, 2026-10-22, verified on cargo 1.99.1):
+# a broad "crates/*" glob also matches the crates/wallet-rails CONTAINER directory,
+# which has no manifest (only its 13 rail-* children do), and cargo aborts with
+# "failed to load manifest for workspace member `crates\wallet-rails`".
+# The previous workaround, exclude = ["crates/wallet-rails"], was worse: cargo's
+# exclude matching is by ancestor path, so it also excluded all 13 rails from the
+# workspace (metadata resolved 39/52 members) and broke their workspace inheritance
+# ("failed to find a workspace root" on rail-ada). Narrow globs avoid both traps;
+# if a non-il-* crate is ever added under crates/, extend the glob list here.
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+license = "LicenseRef-Proprietary"
+
+# Workspace-internal edges only (foundation M5-1): path-only, no external crates.
+# External dependencies are added per component when its build wave starts
+# (charter §5), never speculatively.
+[workspace.dependencies]
+il-assistant-core = { path = "crates/il-assistant-core" }
+il-authenticator-core = { path = "crates/il-authenticator-core" }
+il-calendar-core = { path = "crates/il-calendar-core" }
+il-carrier-core = { path = "crates/il-carrier-core" }
+il-contacts-core = { path = "crates/il-contacts-core" }
+il-crypto = { path = "crates/il-crypto" }
+il-docs-core = { path = "crates/il-docs-core" }
+il-drive-core = { path = "crates/il-drive-core" }
+il-drive-e2ee = { path = "crates/il-drive-e2ee" }
+il-identity = { path = "crates/il-identity" }
+il-iso20022 = { path = "crates/il-iso20022" }
+il-mail-core = { path = "crates/il-mail-core" }
+il-meet-core = { path = "crates/il-meet-core" }
+il-sheets-core = { path = "crates/il-sheets-core" }
+il-mobile-ffi = { path = "clients/mobile-ffi" }
+il-pass-core = { path = "crates/il-pass-core" }
+il-photos-core = { path = "crates/il-photos-core" }
+il-platform = { path = "crates/il-platform" }
+il-sync-core = { path = "crates/il-sync-core" }
+il-vpn-core = { path = "crates/il-vpn-core" }
+il-wallet-core = { path = "crates/il-wallet-core" }
+il-web-client = { path = "clients/web" }
+il-zip = { path = "crates/il-zip" }
+rail-ada = { path = "crates/wallet-rails/rail-ada" }
+rail-algo = { path = "crates/wallet-rails/rail-algo" }
+rail-btc = { path = "crates/wallet-rails/rail-btc" }
+rail-circle = { path = "crates/wallet-rails/rail-circle" }
+rail-evm = { path = "crates/wallet-rails/rail-evm" }
+rail-fednow = { path = "crates/wallet-rails/rail-fednow" }
+rail-hbar = { path = "crates/wallet-rails/rail-hbar" }
+rail-iota = { path = "crates/wallet-rails/rail-iota" }
+rail-swift = { path = "crates/wallet-rails/rail-swift" }
+rail-xdc = { path = "crates/wallet-rails/rail-xdc" }
+rail-xlm = { path = "crates/wallet-rails/rail-xlm" }
+rail-xmr = { path = "crates/wallet-rails/rail-xmr" }
+rail-xrp = { path = "crates/wallet-rails/rail-xrp" }
+
+[workspace.lints]
+# Empty-but-present (foundation M2-6): the shared lint policy lands here before
+# the first implementation wave, so members inherit it instead of diverging.

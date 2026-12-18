@@ -1,0 +1,9 @@
+[package]
+name = "il-carrier-core"
+version.workspace = true
+edition.workspace = true
+description = "Carrier legs: canonical number inventory, least-cost routing + failover, STIR/SHAKEN A-attestation guard, per-carrier adapter seam. Spec §2.13 (CM-11, CM-17, CM-22, CM-23, CM-30)."
+license.workspace = true
+publish = false
+
+[dependencies]

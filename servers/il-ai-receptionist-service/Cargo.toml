@@ -1,0 +1,13 @@
+[package]
+name = "il-ai-receptionist-service"
+version.workspace = true
+edition.workspace = true
+description = "AI Receptionist answering + actions + language/hygiene service (spec CM-18 + CM-19 + CM-20): per-tenant knowledge base of FAQ entries and KB source records, intent + name-based routing rules with a pure decision evaluator, and answering-session decision records. No LLM, ASR, TTS or media is wired: every payload names the seams not_wired / none. Spec §2.12 row CM-18 + gap G-CM3 (CM-19 actions added in lane L-79: booking requests + decision ingest, intake capture, SMS follow-up records, after-hours action decisions, overflow decisions, warm transfers with verbatim context; CM-21 is a separate row, not built here; CM-20 added in lane L-81: adapter-reported per-session language records with ordered switch history and no detection of its own, tenant-declared supported languages with typed not-covered outcomes and tenant-configured fallback only, KB language tags with pure answer-availability checks and no translation, and a pure spam/robocall scoring evaluation over adapter-reported signals only producing verdict records that never block a call (enforcement_seam not_wired, CM-2 attendant refs carried as data))."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-platform.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }

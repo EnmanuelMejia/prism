@@ -1,0 +1,28 @@
+[package]
+name = "il-wallet-service"
+version.workspace = true
+edition.workspace = true
+description = "Wallet service over il-wallet-core and all rail adapters. Spec G-W1."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-iso20022.workspace = true
+il-platform.workspace = true
+il-wallet-core.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+rail-btc.workspace = true
+rail-xrp.workspace = true
+rail-xlm.workspace = true
+rail-xdc.workspace = true
+rail-algo.workspace = true
+rail-ada.workspace = true
+rail-hbar.workspace = true
+rail-iota.workspace = true
+rail-evm.workspace = true
+rail-xmr.workspace = true
+rail-circle.workspace = true
+rail-fednow.workspace = true
+rail-swift.workspace = true

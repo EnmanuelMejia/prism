@@ -1,0 +1,10 @@
+[package]
+name = "il-photos-core"
+version.workspace = true
+edition.workspace = true
+description = "Photos timeline, albums and EXIF model over il-drive-core. Spec G-D4, D-9."
+license.workspace = true
+publish = false
+
+[dependencies]
+il-drive-core.workspace = true

@@ -1,0 +1,9 @@
+[package]
+name = "il-zip"
+version.workspace = true
+edition.workspace = true
+description = "Shared STORED-entry ZIP writer, ZIP readers (STORED-only and STORED+DEFLATE), CRC-32 (ISO 3309) and a hand-rolled RFC 1951 inflater for OOXML packages (docx in il-docs-core, xlsx in il-sheets-core). Extracted verbatim from il-docs-core (Lane L-133, on the L-132 recommendation); general reader + inflate added Lane L-155. Std-only, no external dependencies."
+license.workspace = true
+publish = false
+
+[dependencies]
